@@ -167,6 +167,9 @@
     if (/\b(colegas|compañer[oa]s|del departamento|más citad[oa] de)\b/i.test(textoLibre)) {
       anotar('comparaciones');
     }
+    if (/attention score|altmetric score|puntuaci[oó]n (de atenci[oó]n|altmetric)|plum ?print/i.test(conMedio + ' ' + (d.social || ''))) {
+      anotar('puntuacion_atencion');
+    }
     if (d.uso && !/\bpa[ií]s|pa[ií]ses|ciudad|instituci|universidad/i.test(d.uso)) {
       anotar('uso_sin_contexto');
     }

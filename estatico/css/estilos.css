@@ -113,3 +113,7 @@ details.tarjeta { margin-top: 14px; }
   .rejilla-generador, .captura, .dos, .tres { grid-template-columns: 1fr; }
   .pegajoso { position: static; }
 }
+
+.insignias { display: flex; gap: 16px; align-items: center; min-height: 0; margin: 4px 0 8px; }
+#atencion textarea { margin-bottom: 8px; }
+#altm-resultado { margin: 6px 0; }

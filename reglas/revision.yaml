@@ -58,6 +58,9 @@ reglas:
   - id: comparaciones
     gravedad: error
     mensaje: "Evite comparaciones con colegas o listas de elaboración propia."
+  - id: puntuacion_atencion
+    gravedad: aviso
+    mensaje: "La puntuación de atención (Altmetric Attention Score, PlumX Print) es un índice compuesto y poco transparente: sustitúyala por las menciones concretas y diga quién y cómo usa la aportación."
   - id: uso_sin_contexto
     gravedad: aviso
     mensaje: "El uso necesita contexto: países, ciudades o instituciones desde donde se consulta."

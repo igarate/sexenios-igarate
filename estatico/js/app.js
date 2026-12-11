@@ -155,8 +155,12 @@
   }
 
   function rehacerFicha() {
+    const pegado = $('#altm-texto') ? $('#altm-texto').value : '';
     estado.ficha = SxCaptura.ficha(estado.respuestas, contexto());
     pintarFicha();
+    if (pegado) {
+      $('#altm-texto').value = pegado;
+    }
     actualizar();
   }
 
@@ -293,6 +297,25 @@
       '<button type="button" class="boton secundario" id="analizar-citas"' + (ind.citas ? '' : ' disabled') + '>Analizar las citas</button>') +
       '</section>');
 
+    const enl = SxAltmetricas.enlaces(f.doi);
+    const insig = CFG.insignias || {};
+    tarjetas.push('<section class="tarjeta" id="atencion"><h3>Atención en línea (altmétricas)</h3>' +
+      ((insig.altmetric || insig.plumx) ? '<div class="insignias">' +
+        (insig.altmetric ? '<div class="altmetric-embed" data-badge-type="medium-donut" data-badge-popover="bottom" data-hide-no-mentions="true" data-doi="' + esc(f.doi) + '"></div>' : '') +
+        (insig.plumx ? '<a href="' + esc(enl.plumx) + '" class="plumx-plum-print-popup" data-size="medium" data-popup="bottom" data-hide-when-empty="true"></a>' : '') +
+        '</div>' : '') +
+      '<p class="nota">1. Abra <a href="' + esc(enl.altmetric) + '" target="_blank" rel="noopener">Altmetric</a> o ' +
+      '<a href="' + esc(enl.plumx) + '" target="_blank" rel="noopener">PlumX</a>, seleccione el desglose de menciones y cópielo. ' +
+      '2. Péguelo aquí: se repartirá entre impacto social (bloque 3) y uso (bloque 2).</p>' +
+      '<label class="etiqueta" for="altm-texto">Desglose copiado</label>' +
+      '<textarea id="altm-texto" rows="5" placeholder="12 news outlets&#10;2 policy sources&#10;350 Mendeley readers"></textarea>' +
+      '<div class="dos"><div class="campo"><label for="altm-fuente">Fuente</label><select id="altm-fuente">' +
+      '<option value="">Detectar</option><option>Altmetric</option><option>PlumX</option></select></div>' +
+      '<div class="campo"><label for="altm-fecha">Fecha de consulta</label><input id="altm-fecha" type="text" value="' + esc(estado.fecha) + '"></div></div>' +
+      '<div id="altm-resultado" class="nota" aria-live="polite"></div>' +
+      '<button type="button" class="boton secundario" id="altm-aplicar">Interpretar y aplicar</button>' +
+      '</section>');
+
     tarjetas.push('<section class="tarjeta"><h3>Revista</h3><dl><dt>Revista</dt><dd>' + esc(f.revista.nombre || '—') + '</dd>' +
       '<dt>ISSN</dt><dd>' + esc(f.revista.issn.join(', ') || '—') + '</dd>' +
       (f.revista.doaj ? '<dt>DOAJ</dt><dd>incluida</dd>' : '') + '</dl>' +
@@ -312,6 +335,49 @@
       '<div class="acciones"><label class="casilla"><input type="checkbox" id="sustituir"> Sustituir los campos que ya tienen texto</label>' +
       '<button type="button" class="boton" data-aplicar="todo">Aplicar todo</button><span id="aplicados" class="nota"></span></div>';
     $('#ficha').hidden = false;
+    cargarInsignias();
+  }
+
+  /** Carga una sola vez los scripts de las insignias y las inicializa. */
+  const scriptsInsignias = {};
+  function cargarScript(clave, url, alCargar) {
+    if (scriptsInsignias[clave] === 'cargado') {
+      alCargar();
+      return;
+    }
+    if (scriptsInsignias[clave]) {
+      return;
+    }
+    scriptsInsignias[clave] = 'cargando';
+    const s = document.createElement('script');
+    s.src = url;
+    s.async = true;
+    s.onload = function () {
+      scriptsInsignias[clave] = 'cargado';
+      alCargar();
+    };
+    s.onerror = function () {
+      scriptsInsignias[clave] = '';
+    };
+    document.body.appendChild(s);
+  }
+
+  function cargarInsignias() {
+    const insig = CFG.insignias || {};
+    if (insig.altmetric && $('.altmetric-embed')) {
+      cargarScript('altmetric', 'https://embed.altmetric.com/assets/embed.js', function () {
+        if (typeof window._altmetric_embed_init === 'function') {
+          window._altmetric_embed_init('#atencion');
+        }
+      });
+    }
+    if (insig.plumx && $('.plumx-plum-print-popup')) {
+      cargarScript('plumx', 'https://cdn.plu.mx/widget-popup.js', function () {
+        if (window.__plumX && window.__plumX.widgets) {
+          window.__plumX.widgets.init();
+        }
+      });
+    }
   }
 
   function aplicar(bloque) {
@@ -325,6 +391,11 @@
       copias: $$('input[name=copia]').length ? copias : null,
       fecha: estado.fecha
     }, { F: F });
+    mostrarAplicados(rellenar(valores));
+  }
+
+  /** Escribe en el formulario los valores propuestos; devuelve cuántos cambió. */
+  function rellenar(valores) {
     const sustituir = $('#sustituir') && $('#sustituir').checked;
     let cambiados = 0;
     Object.keys(valores).forEach(function (campo) {
@@ -355,9 +426,37 @@
       cambiados += 1;
     });
     actualizar();
+    return cambiados;
+  }
+
+  function mostrarAplicados(cambiados) {
     $('#aplicados').textContent = cambiados ?
       cambiados + ' campo' + (cambiados === 1 ? '' : 's') + ' rellenado' + (cambiados === 1 ? '' : 's') + ', marcados en el formulario.' :
       'Ningún campo cambiado: ya tenían texto. Marque «Sustituir» si quiere reemplazarlos.';
+  }
+
+  function interpretarAltmetricas() {
+    const texto = $('#altm-texto').value;
+    const salida = $('#altm-resultado');
+    const analisis = SxAltmetricas.analizar(texto, FORM.altmetricas);
+    if (!analisis.elementos.length) {
+      salida.textContent = 'No se ha reconocido ninguna mención. Copie las líneas del desglose (por ejemplo, «12 news outlets» o «Policy Citations: 2»).';
+      return;
+    }
+    const fuente = $('#altm-fuente').value || analisis.fuente;
+    if (!fuente) {
+      salida.textContent = 'No se ha podido saber si el texto es de Altmetric o de PlumX: elija la fuente.';
+      return;
+    }
+    const valores = SxAltmetricas.propuesta(analisis, { fuente: fuente, fecha: $('#altm-fecha').value.trim() }, F);
+    const cambiados = rellenar(valores);
+    salida.innerHTML = '<strong>' + esc(fuente) + ':</strong> ' + analisis.elementos.map(function (e) {
+      return esc(e.n.toLocaleString('es-ES') + ' ' + (e.n === 1 ? e.singular : e.plural)) +
+        ' <span class="marca">(' + (e.bloque === 'social' ? 'bloque 3' : 'bloque 2') + ')</span>';
+    }).join(' · ') +
+      (analisis.ignorados.length ? '<br>No usadas: ' + esc(analisis.ignorados.join(', ')) +
+        (analisis.puntuacion ? ' (la puntuación compuesta no se recomienda como indicio)' : ' (citas de otra fuente: no se mezclan)') : '') +
+      '<br>' + (cambiados ? 'Campos rellenados: ' + cambiados + '.' : 'Los campos ya tenían texto: marque «Sustituir» para reemplazarlos.');
   }
 
   function analizarCitas() {
@@ -444,6 +543,8 @@
       aplicar(boton.dataset.aplicar);
     } else if (e.target.closest('#analizar-citas')) {
       analizarCitas();
+    } else if (e.target.closest('#altm-aplicar')) {
+      interpretarAltmetricas();
     }
   });
   $('#ficha').addEventListener('change', function (e) {

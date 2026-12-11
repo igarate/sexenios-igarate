@@ -59,6 +59,9 @@ importacion:
   completar_quien_cita: "[Completar: lea las citas clave y describa cómo usan su trabajo.]"
   doaj: "La revista está incluida en DOAJ."
   repositorio: "{repositorio} ({detalle})"
+  altmetricas_social: "Según {fuente}{consulta}, la aportación ha recibido menciones en {elementos}."
+  altmetricas_uso: "Según {fuente}{consulta}, la aportación suma {elementos}."
+  completar_altmetricas: "[Completar: identifique los documentos, medios o agentes más relevantes y qué uso hacen de la aportación.]"
 
 cuartiles:
   Q1: "primer cuartil"

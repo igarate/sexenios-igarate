@@ -92,6 +92,27 @@ def validar_formulario(formulario: dict[str, Any]) -> None:
         _exigir({"id", "corto", "normalizada"} <= set(fuente),
                 f"Fuente incompleta: {fuente}")
     _exigir(len(formulario["ods"]) == 17, "Deben figurar los 17 ODS.")
+    validar_altmetricas(formulario["altmetricas"])
+
+
+def validar_altmetricas(altmetricas: dict[str, Any]) -> None:
+    """Comprueba las categorías de atención en línea y sus patrones."""
+    claves = [c["clave"] for c in altmetricas["categorias"]]
+    _exigir(len(claves) == len(set(claves)),
+            "Hay categorías de altmétricas repetidas.")
+    patrones = [p for c in altmetricas["categorias"] for p in c["patrones"]]
+    patrones += [p for lista in altmetricas["ignorar"].values()
+                 if isinstance(lista, list) for p in lista]
+    for categoria in altmetricas["categorias"]:
+        _exigir(categoria["bloque"] in {"social", "uso"},
+                f"Altmétrica {categoria['clave']}: bloque no válido.")
+        _exigir(bool(categoria["singular"] and categoria["plural"]),
+                f"Altmétrica {categoria['clave']}: falta singular o plural.")
+    for patron in patrones:
+        try:
+            re.compile(patron)
+        except re.error as error:
+            raise ErrorDeCatalogo(f"Patrón no válido «{patron}»: {error}") from error
 
 
 def validar_casos(casos: list[dict[str, Any]],
@@ -124,6 +145,9 @@ def validar_fragmentos(fragmentos: dict[str, Any],
             "Deben definirse los cuatro cuartiles.")
     _exigir("{texto}" in fragmentos["indicios"]["medio"],
             "El fragmento «medio» debe contener {texto}.")
+    for clave in ("altmetricas_social", "altmetricas_uso", "completar_altmetricas"):
+        _exigir(clave in fragmentos["importacion"],
+                f"Falta el fragmento importacion.{clave}.")
 
 
 def validar_reglas(reglas: list[dict[str, Any]]) -> None:

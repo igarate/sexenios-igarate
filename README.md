@@ -79,12 +79,24 @@ El sitio generado es autocontenido y usa rutas relativas. Para servirlo desde la
 1. Cambie en `config.yaml` lo que proceda (aviso, contacto, `indexable`).
 2. En `.github/workflows/publicar.yml`, sustituya solo el trabajo `desplegar` por una copia de `sitio/` al servidor (SFTP o rsync, con las credenciales en *Secrets*). El trabajo `construir` no cambia.
 
+## Atención en línea (Altmetric y PlumX)
+
+La ficha incluye la tarjeta «Atención en línea», que funciona en dos niveles:
+
+1. **Texto pegado (sin claves).** La persona usuaria abre la página pública de Altmetric o de PlumX de su DOI, copia el desglose de menciones y lo pega. `estatico/js/altmetricas.js` lo interpreta y propone el texto. Los documentos de políticas públicas, la prensa, las patentes, Wikipedia y las redes van al bloque 3 (impacto social). Las personas lectoras de Mendeley, las descargas y las visualizaciones van al bloque 2 (uso). Las citas de otras bases (Dimensions, Scopus…) se descartan para no mezclar fuentes, y la revisión avisa si se usa la puntuación compuesta (Altmetric Attention Score o PlumX Print).
+2. **Insignias incrustadas.** El donut de Altmetric y el widget de PlumX se cargan desde los servidores de cada proveedor. Se activan o desactivan en `config.yaml` (`insignias.altmetric` e `insignias.plumx`).
+
+Las categorías y sus traducciones están en `datos/formulario.json` (`altmetricas`) y los textos, en `plantillas/fragmentos.yaml` (`importacion.altmetricas_*`).
+
+**Condiciones de uso de las insignias.** Altmetric declara sus insignias gratuitas para repositorios académicos y para investigadoras e investigadores individuales, y pide contactar en otros usos. Elsevier ofrece el widget de PlumX gratis, previa solicitud y aprobación, a revistas de acceso abierto no comerciales y a repositorios. Antes de difundir el prototipo más allá de las pruebas internas, conviene confirmar el uso con ambos proveedores. Si no lo autorizan, ponga `false` en `config.yaml`: el texto pegado sigue funcionando.
+
 ## Limitaciones conocidas
 
 - Las citas de **Scopus y Web of Science** y los indicadores de las revistas (JIF, SJR) no pueden importarse: la ficha ofrece enlaces y la cifra se escribe a mano, con su fecha de consulta.
 - OpenAlex limita el uso gratuito sin clave por dirección IP. Cada persona consulta desde su navegador, de modo que el uso normal queda muy por debajo. **No ponga claves de API en este repositorio**: el sitio es público y quedarían a la vista.
 - La minúscula inicial tras prefijos («Prioridad temática: …») respeta siglas y palabras con mayúsculas internas, pero no puede reconocer todos los nombres propios.
 - Las disciplinas de quienes citan son los campos de OpenAlex, traducidos al español.
+- Las API de Altmetric y PlumX requieren clave y no se usan: los datos de atención en línea se pegan desde sus páginas públicas. Si estas cambian la redacción de sus etiquetas, ajuste los patrones de `datos/formulario.json`.
 
 ## Fundamentos
 

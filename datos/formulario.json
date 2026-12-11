@@ -185,5 +185,200 @@
     "Psychology": "Psicología",
     "Social Sciences": "Ciencias Sociales",
     "Veterinary": "Veterinaria"
+  },
+  "altmetricas": {
+    "_descripcion": "Categorías de atención en línea de Altmetric.com y PlumX. Cada patrón es una expresión regular (sin distinguir mayúsculas) que se busca en la etiqueta de la línea pegada. El orden importa: gana la primera categoría que coincide.",
+    "categorias": [
+      {
+        "clave": "politicas",
+        "bloque": "social",
+        "singular": "documento de políticas públicas",
+        "plural": "documentos de políticas públicas",
+        "patrones": [
+          "policy"
+        ]
+      },
+      {
+        "clave": "patentes",
+        "bloque": "social",
+        "singular": "patente",
+        "plural": "patentes",
+        "patrones": [
+          "patent"
+        ]
+      },
+      {
+        "clave": "clinicas",
+        "bloque": "social",
+        "singular": "guía clínica",
+        "plural": "guías clínicas",
+        "patrones": [
+          "clinical"
+        ]
+      },
+      {
+        "clave": "noticias",
+        "bloque": "social",
+        "singular": "medio de comunicación",
+        "plural": "medios de comunicación",
+        "patrones": [
+          "news"
+        ]
+      },
+      {
+        "clave": "blogs",
+        "bloque": "social",
+        "singular": "blog",
+        "plural": "blogs",
+        "patrones": [
+          "blog"
+        ]
+      },
+      {
+        "clave": "wikipedia",
+        "bloque": "social",
+        "singular": "página de Wikipedia",
+        "plural": "páginas de Wikipedia",
+        "patrones": [
+          "wikipedia",
+          "^references?$"
+        ]
+      },
+      {
+        "clave": "x_cuentas",
+        "bloque": "social",
+        "singular": "cuenta de X",
+        "plural": "cuentas de X",
+        "patrones": [
+          "^x users?$",
+          "x \\(formerly twitter\\)",
+          "tweeters?",
+          "twitter users?"
+        ]
+      },
+      {
+        "clave": "x_publicaciones",
+        "bloque": "social",
+        "singular": "publicación en X",
+        "plural": "publicaciones en X",
+        "patrones": [
+          "^tweets?$",
+          "^posts on x$"
+        ]
+      },
+      {
+        "clave": "bluesky",
+        "bloque": "social",
+        "singular": "cuenta de Bluesky",
+        "plural": "cuentas de Bluesky",
+        "patrones": [
+          "bluesky"
+        ]
+      },
+      {
+        "clave": "facebook",
+        "bloque": "social",
+        "singular": "interacción en Facebook",
+        "plural": "interacciones en Facebook",
+        "patrones": [
+          "facebook",
+          "shares, likes"
+        ]
+      },
+      {
+        "clave": "reddit",
+        "bloque": "social",
+        "singular": "hilo de Reddit",
+        "plural": "hilos de Reddit",
+        "patrones": [
+          "reddit"
+        ]
+      },
+      {
+        "clave": "videos",
+        "bloque": "social",
+        "singular": "vídeo",
+        "plural": "vídeos",
+        "patrones": [
+          "video",
+          "youtube"
+        ]
+      },
+      {
+        "clave": "podcasts",
+        "bloque": "social",
+        "singular": "episodio de pódcast",
+        "plural": "episodios de pódcast",
+        "patrones": [
+          "podcast"
+        ]
+      },
+      {
+        "clave": "foros",
+        "bloque": "social",
+        "singular": "foro de preguntas y respuestas",
+        "plural": "foros de preguntas y respuestas",
+        "patrones": [
+          "q&a",
+          "question"
+        ]
+      },
+      {
+        "clave": "mendeley",
+        "bloque": "uso",
+        "singular": "persona lectora en Mendeley",
+        "plural": "personas lectoras en Mendeley",
+        "patrones": [
+          "mendeley",
+          "^readers?$"
+        ]
+      },
+      {
+        "clave": "descargas",
+        "bloque": "uso",
+        "singular": "descarga",
+        "plural": "descargas",
+        "patrones": [
+          "download",
+          "full text views?"
+        ]
+      },
+      {
+        "clave": "resumenes",
+        "bloque": "uso",
+        "singular": "visualización del resumen",
+        "plural": "visualizaciones del resumen",
+        "patrones": [
+          "abstract views?"
+        ]
+      },
+      {
+        "clave": "enlaces",
+        "bloque": "uso",
+        "singular": "clic hacia el texto completo",
+        "plural": "clics hacia el texto completo",
+        "patrones": [
+          "link-?outs?"
+        ]
+      }
+    ],
+    "ignorar": {
+      "_descripcion": "Etiquetas que se reconocen pero no se usan: citas de otras bases (no mezclar fuentes) y puntuaciones compuestas.",
+      "puntuacion": [
+        "attention score",
+        "altmetric score",
+        "^score$",
+        "plum ?print"
+      ],
+      "citas": [
+        "dimensions",
+        "citation index",
+        "^citations?$",
+        "scopus",
+        "crossref",
+        "pubmed",
+        "web of science"
+      ]
+    }
   }
 }

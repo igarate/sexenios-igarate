@@ -20,6 +20,12 @@ fuentes:
   # No ponga aquí claves de API: el sitio es público y quedarían a la vista.
   correo_crossref: ""
 
+insignias:
+  # Insignias de Altmetric.com y PlumX en la ficha de cada aportación.
+  # Revise sus condiciones de uso antes de difundir el prototipo (véase el README).
+  altmetric: true
+  plumx: true
+
 repositorio_institucional:
   nombre: "accedaCRIS"
   prefijo_handle: "10553"

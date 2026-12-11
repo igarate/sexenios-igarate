@@ -35,6 +35,7 @@ def datos_para_la_pagina(proyecto: Proyecto) -> dict:
             "limite_caracteres": config["convocatoria"]["limite_caracteres"],
             "correo_crossref": config["fuentes"].get("correo_crossref", ""),
             "repositorio_institucional": config["repositorio_institucional"],
+            "insignias": config.get("insignias", {}),
         },
     }
 
