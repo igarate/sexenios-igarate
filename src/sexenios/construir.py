@@ -12,6 +12,7 @@ GitHub Pages o copiarse tal cual a cualquier servidor web.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import shutil
 from datetime import datetime, timezone
@@ -46,6 +47,23 @@ def json_para_script(datos: dict) -> str:
             .replace("</", "<\\/"))
 
 
+def huella(ruta: Path) -> str:
+    """Primeros 10 caracteres del SHA-256 del archivo."""
+    return hashlib.sha256(ruta.read_bytes()).hexdigest()[:10]
+
+
+def versionador(estatico: Path):
+    """Devuelve una función que añade ?v=<huella> a cada recurso estático.
+
+    Cuando cambia el contenido de un CSS o JS cambia su dirección, y el
+    navegador descarga la versión nueva en lugar de usar la de su caché.
+    """
+    def recurso(ruta: str) -> str:
+        return f"{ruta}?v={huella(estatico / ruta)}"
+
+    return recurso
+
+
 def construir(salida: Path, raiz: Path = RAIZ) -> Path:
     """Genera el sitio en ``salida`` y devuelve la ruta de index.html."""
     proyecto = cargar(raiz)
@@ -64,6 +82,7 @@ def construir(salida: Path, raiz: Path = RAIZ) -> Path:
         datos=datos,
         datos_json=json_para_script(datos),
         generado=datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M UTC"),
+        recurso=versionador(raiz / "estatico"),
     )
     if salida.exists():
         shutil.rmtree(salida)

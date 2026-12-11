@@ -301,9 +301,9 @@
     const insig = CFG.insignias || {};
     tarjetas.push('<section class="tarjeta" id="atencion"><h3>Atención en línea (altmétricas)</h3>' +
       ((insig.altmetric || insig.plumx) ? '<div class="insignias">' +
-        (insig.altmetric ? '<div class="altmetric-embed" data-badge-type="medium-donut" data-badge-popover="bottom" data-hide-no-mentions="true" data-doi="' + esc(f.doi) + '"></div>' : '') +
-        (insig.plumx ? '<a href="' + esc(enl.plumx) + '" class="plumx-plum-print-popup" data-size="medium" data-popup="bottom" data-hide-when-empty="true"></a>' : '') +
-        '</div>' : '') +
+        (insig.altmetric ? '<div id="insignia-altmetric" class="insignia"><div class="altmetric-embed" data-badge-type="medium-donut" data-badge-popover="bottom" data-hide-no-mentions="true" data-doi="' + esc(f.doi) + '"></div></div>' : '') +
+        (insig.plumx ? '<div id="insignia-plumx" class="insignia"><a href="' + esc(enl.plumx) + '" class="plumx-plum-print-popup" data-size="medium" data-popup="bottom" data-hide-when-empty="true"></a></div>' : '') +
+        '</div><p id="insignias-estado" class="nota" aria-live="polite"></p>' : '') +
       '<p class="nota">1. Abra <a href="' + esc(enl.altmetric) + '" target="_blank" rel="noopener">Altmetric</a> o ' +
       '<a href="' + esc(enl.plumx) + '" target="_blank" rel="noopener">PlumX</a>, seleccione el desglose de menciones y cópielo. ' +
       '2. Péguelo aquí: se repartirá entre impacto social (bloque 3) y uso (bloque 2).</p>' +
@@ -340,9 +340,15 @@
 
   /** Carga una sola vez los scripts de las insignias y las inicializa. */
   const scriptsInsignias = {};
-  function cargarScript(clave, url, alCargar) {
+  const NOMBRES_INSIGNIA = { altmetric: 'Altmetric', plumx: 'PlumX' };
+
+  function cargarScript(clave, url, alCargar, alFallar) {
     if (scriptsInsignias[clave] === 'cargado') {
       alCargar();
+      return;
+    }
+    if (scriptsInsignias[clave] === 'error') {
+      alFallar();
       return;
     }
     if (scriptsInsignias[clave]) {
@@ -357,9 +363,53 @@
       alCargar();
     };
     s.onerror = function () {
-      scriptsInsignias[clave] = '';
+      scriptsInsignias[clave] = 'error';
+      alFallar();
     };
     document.body.appendChild(s);
+  }
+
+  /** Explica en la tarjeta por qué no se ve una insignia. */
+  function avisarInsignias() {
+    const estadoEl = $('#insignias-estado');
+    if (!estadoEl) {
+      return;
+    }
+    const bloqueadas = [];
+    const vacias = [];
+    Object.keys(NOMBRES_INSIGNIA).forEach(function (clave) {
+      const caja = $('#insignia-' + clave);
+      if (!caja) {
+        return;
+      }
+      if (scriptsInsignias[clave] === 'error') {
+        bloqueadas.push(NOMBRES_INSIGNIA[clave]);
+      } else if (scriptsInsignias[clave] === 'cargado' && caja.offsetHeight < 8) {
+        vacias.push(NOMBRES_INSIGNIA[clave]);
+      }
+    });
+    const partes = [];
+    if (bloqueadas.length) {
+      partes.push('El navegador no ha cargado ' + (bloqueadas.length > 1 ? 'las insignias de ' : 'la insignia de ') +
+        SxComposicion.unir(bloqueadas) +
+        '. Suele deberse a un bloqueador de rastreadores o a la protección de privacidad del navegador; ' +
+        'puede permitir este sitio en esa extensión o configuración.');
+    }
+    if (vacias.length) {
+      partes.push(SxComposicion.unir(vacias) + (vacias.length > 1 ? ' no muestran' : ' no muestra') +
+        ' insignia para este DOI: puede que no tenga menciones ' +
+        'o que el navegador bloquee su contenido.');
+    }
+    if (partes.length) {
+      partes.push('Los enlaces de abajo funcionan en cualquier caso.');
+    }
+    estadoEl.textContent = partes.join(' ');
+  }
+
+  let temporizadorInsignias = null;
+  function revisarInsigniasMasTarde() {
+    clearTimeout(temporizadorInsignias);
+    temporizadorInsignias = setTimeout(avisarInsignias, 6000);
   }
 
   function cargarInsignias() {
@@ -369,14 +419,16 @@
         if (typeof window._altmetric_embed_init === 'function') {
           window._altmetric_embed_init('#atencion');
         }
-      });
+        revisarInsigniasMasTarde();
+      }, avisarInsignias);
     }
     if (insig.plumx && $('.plumx-plum-print-popup')) {
       cargarScript('plumx', 'https://cdn.plu.mx/widget-popup.js', function () {
         if (window.__plumX && window.__plumX.widgets) {
           window.__plumX.widgets.init();
         }
-      });
+        revisarInsigniasMasTarde();
+      }, avisarInsignias);
     }
   }
 

@@ -53,4 +53,21 @@ def test_las_insignias_se_pasan_a_la_pagina(tmp_path):
                        html, re.S).group(1)
     insignias = json.loads(bloque)["config"]["insignias"]
     assert set(insignias) == {"altmetric", "plumx"}
-    assert 'src="js/altmetricas.js"' in html
+    assert re.search(r'src="js/altmetricas\.js\?v=', html)
+
+
+def test_los_recursos_llevan_huella_de_version(tmp_path):
+    """Cada CSS y JS lleva ?v=<huella> para que el navegador no use una copia antigua."""
+    html = construir(tmp_path / "sitio").read_text(encoding="utf-8")
+    recursos = re.findall(r'(?:src|href)="((?:css|js)/[^"]+)"', html)
+    assert recursos and all(re.search(r"\?v=[0-9a-f]{10}$", r) for r in recursos), recursos
+
+
+def test_la_huella_cambia_con_el_contenido(tmp_path):
+    from sexenios.construir import huella
+
+    archivo = tmp_path / "a.js"
+    archivo.write_text("uno", encoding="utf-8")
+    antes = huella(archivo)
+    archivo.write_text("dos", encoding="utf-8")
+    assert huella(archivo) != antes

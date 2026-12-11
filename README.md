@@ -86,9 +86,15 @@ La ficha incluye la tarjeta «Atención en línea», que funciona en dos niveles
 1. **Texto pegado (sin claves).** La persona usuaria abre la página pública de Altmetric o de PlumX de su DOI, copia el desglose de menciones y lo pega. `estatico/js/altmetricas.js` lo interpreta y propone el texto. Los documentos de políticas públicas, la prensa, las patentes, Wikipedia y las redes van al bloque 3 (impacto social). Las personas lectoras de Mendeley, las descargas y las visualizaciones van al bloque 2 (uso). Las citas de otras bases (Dimensions, Scopus…) se descartan para no mezclar fuentes, y la revisión avisa si se usa la puntuación compuesta (Altmetric Attention Score o PlumX Print).
 2. **Insignias incrustadas.** El donut de Altmetric y el widget de PlumX se cargan desde los servidores de cada proveedor. Se activan o desactivan en `config.yaml` (`insignias.altmetric` e `insignias.plumx`).
 
+Si el navegador no carga una insignia (por ejemplo, porque un bloqueador de rastreadores o la protección de privacidad bloquea `embed.altmetric.com` o `cdn.plu.mx`), la tarjeta lo explica y los enlaces siguen funcionando.
+
 Las categorías y sus traducciones están en `datos/formulario.json` (`altmetricas`) y los textos, en `plantillas/fragmentos.yaml` (`importacion.altmetricas_*`).
 
 **Condiciones de uso de las insignias.** Altmetric declara sus insignias gratuitas para repositorios académicos y para investigadoras e investigadores individuales, y pide contactar en otros usos. Elsevier ofrece el widget de PlumX gratis, previa solicitud y aprobación, a revistas de acceso abierto no comerciales y a repositorios. Antes de difundir el prototipo más allá de las pruebas internas, conviene confirmar el uso con ambos proveedores. Si no lo autorizan, ponga `false` en `config.yaml`: el texto pegado sigue funcionando.
+
+## Caché del navegador
+
+Cada CSS y JS se enlaza con una huella de su contenido (`js/app.js?v=…`), calculada al generar el sitio. Cuando cambia un archivo, cambia su dirección y el navegador descarga la versión nueva en lugar de usar la copia guardada.
 
 ## Limitaciones conocidas
 
