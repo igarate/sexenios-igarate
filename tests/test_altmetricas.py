@@ -78,8 +78,9 @@ def test_plumx_se_reconoce_y_se_reparte(js, catalogo):
 
 def test_propuesta_de_texto(js, proyecto, catalogo):
     a = analizar(js, PLUMX, catalogo)
+    fragmentos = js(("composicion.js", "resolver", proyecto.fragmentos, 0))[0]
     valores = js(("altmetricas.js", "propuesta", a, {"fecha": "11/12/2026"},
-                  proyecto.fragmentos))[0]
+                  fragmentos))[0]
     assert valores["social"].startswith(
         "Según PlumX (consulta 11/12/2026), la aportación ha recibido menciones en "
         "12 documentos de políticas públicas, 15 medios de comunicación")

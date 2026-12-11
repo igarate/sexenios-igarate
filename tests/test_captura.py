@@ -57,9 +57,13 @@ def test_ficha_traduce_disciplinas(ficha_leiden):
     assert "Ciencias Sociales" in disciplinas
 
 
+def fragmentos(js, proyecto, variante=0):
+    return js(("composicion.js", "resolver", proyecto.fragmentos, variante))[0]
+
+
 def test_propuesta_completa(js, proyecto, ficha_leiden):
     valores = js(("captura.js", "propuesta", ficha_leiden, "todo",
-                  {"fecha": "10/12/2026"}, {"F": proyecto.fragmentos}))[0]
+                  {"fecha": "10/12/2026"}, {"F": fragmentos(js, proyecto)}))[0]
     assert valores["posicion"] == "firmante 3.º de 5"
     assert valores["fuente"] == "OpenAlex"
     assert valores["sinauto"] is True
@@ -75,6 +79,12 @@ def test_detecta_el_repositorio_institucional(js, proyecto, contexto):
     assert institucionales and institucionales[0]["handle"] == "10553/7886"
     assert all(c["repositorio"] == "accedaCRIS" for c in institucionales)
     valores = js(("captura.js", "propuesta", ficha, "oa", {},
-                  {"F": proyecto.fragmentos}))[0]
+                  {"F": fragmentos(js, proyecto)}))[0]
     assert valores["apertura"] == "final"
     assert "accedaCRIS (versión aceptada, Handle 10553/7886)" in valores["repo"]
+
+
+def test_la_importacion_usa_la_variante_de_la_aportacion(js, proyecto, ficha_leiden):
+    valores = js(("captura.js", "propuesta", ficha_leiden, "aut", {},
+                  {"F": fragmentos(js, proyecto, 1)}))[0]
+    assert valores["autjust"].startswith("Es fruto de la colaboración internacional")

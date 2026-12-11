@@ -15,7 +15,7 @@
   const CLAVE_FUENTES = 'sx-fuentes-v1';
   const CLAVE_MODO = 'sx-modo-v1';
   const CLAVE_ORCID = 'sx-orcid-v1';
-  const CAMPOS = ['titulo', 'pid', 'anio', 'lengua', 'campo', 'tipo', 'avance', 'origen',
+  const CAMPOS = ['aportacion', 'titulo', 'pid', 'anio', 'lengua', 'campo', 'tipo', 'avance', 'origen',
     'autoria', 'posicion', 'autjust', 'ia', 'original', 'metodo', 'prioridad', 'lenguaj',
     'fuente', 'fecha', 'citas', 'norm', 'pct', 'contexto', 'uso', 'medio', 'otros',
     'social', 'apertura', 'licencia', 'repo', 'datos'];
@@ -56,6 +56,11 @@
   // Formulario
   // ------------------------------------------------------------------
 
+  /** Fragmentos con la variante de redacción de la aportación elegida. */
+  function fragmentosElegidos() {
+    return SxComposicion.resolver(F, SxComposicion.variante({ aportacion: $('#aportacion').value }));
+  }
+
   function leer() {
     const d = {};
     CAMPOS.forEach(function (id) {
@@ -71,7 +76,7 @@
 
   function escribir(d) {
     CAMPOS.forEach(function (id) {
-      $('#' + id).value = d[id] || '';
+      $('#' + id).value = d[id] || (id === 'aportacion' ? '1' : '');
     });
     $('#sinauto').checked = !!d.sinauto;
     if ('rotulos' in d) {
@@ -442,7 +447,7 @@
       yo: yo ? Number(yo.value) : f.autoria.yo,
       copias: $$('input[name=copia]').length ? copias : null,
       fecha: estado.fecha
-    }, { F: F });
+    }, { F: fragmentosElegidos() });
     mostrarAplicados(rellenar(valores));
   }
 
@@ -500,7 +505,8 @@
       salida.textContent = 'No se ha podido saber si el texto es de Altmetric o de PlumX: elija la fuente.';
       return;
     }
-    const valores = SxAltmetricas.propuesta(analisis, { fuente: fuente, fecha: $('#altm-fecha').value.trim() }, F);
+    const valores = SxAltmetricas.propuesta(analisis, { fuente: fuente, fecha: $('#altm-fecha').value.trim() },
+      fragmentosElegidos());
     const cambiados = rellenar(valores);
     salida.innerHTML = '<strong>' + esc(fuente) + ':</strong> ' + analisis.elementos.map(function (e) {
       return esc(e.n.toLocaleString('es-ES') + ' ' + (e.n === 1 ? e.singular : e.plural)) +

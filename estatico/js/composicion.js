@@ -23,6 +23,32 @@
     });
   }
 
+  /**
+   * Elige una variante de cada fragmento. Un fragmento puede ser un texto
+   * o una lista de textos; de una lista se toma la posición «variante»,
+   * volviendo al principio cuando se acaba.
+   */
+  function resolver(fragmentos, variante) {
+    const i = Math.max(0, parseInt(variante, 10) || 0);
+    if (Array.isArray(fragmentos)) {
+      return fragmentos.length ? fragmentos[i % fragmentos.length] : '';
+    }
+    if (fragmentos && typeof fragmentos === 'object') {
+      const copia = {};
+      Object.keys(fragmentos).forEach(function (clave) {
+        copia[clave] = resolver(fragmentos[clave], i);
+      });
+      return copia;
+    }
+    return fragmentos;
+  }
+
+  /** Variante de redacción de una aportación: n.º 1 → 0, n.º 2 → 1… */
+  function variante(d) {
+    const n = parseInt(d && d.aportacion, 10);
+    return n > 0 ? n - 1 : 0;
+  }
+
   /** Quita tildes y pasa a minúsculas, para comparar textos. */
   function normalizar(texto) {
     return String(texto || '')
@@ -63,14 +89,17 @@
    * Antepone el prefijo de una plantilla («Complementariamente, {texto}»)
    * salvo que el texto ya empiece por él.
    */
-  function conPrefijo(plantilla, texto) {
+  function conPrefijo(plantilla, texto, variantes) {
     const t = String(texto || '').trim();
     if (!t) {
       return '';
     }
-    const prefijo = String(plantilla).split('{texto}')[0];
-    const nucleo = normalizar(prefijo).replace(/[\s,:;]+$/, '');
-    if (nucleo && normalizar(t).startsWith(nucleo)) {
+    const todas = [].concat(variantes || plantilla);
+    const yaLoLleva = todas.some(function (p) {
+      const nucleo = normalizar(String(p).split('{texto}')[0]).replace(/[\s,:;]+$/, '');
+      return nucleo && normalizar(t).startsWith(nucleo);
+    });
+    if (yaLoLleva) {
       return frase(t);
     }
     return frase(formatear(plantilla, { texto: inicialMinuscula(t) }));
@@ -184,19 +213,20 @@
     return [texto, frase(d.datos)].filter(Boolean).join(' ');
   }
 
-  function componerIndicios(d, F, formulario) {
+  function componerIndicios(d, F, formulario, originales) {
     const I = F.indicios;
+    const O = originales.indicios;
     const progreso = [
       frase(d.original),
-      conPrefijo(I.metodo, d.metodo),
-      conPrefijo(I.prioridad, d.prioridad),
+      conPrefijo(I.metodo, d.metodo, O.metodo),
+      conPrefijo(I.prioridad, d.prioridad, O.prioridad),
       frase(d.lenguaj)
     ].filter(Boolean).join(' ');
     const cientifico = [
       fraseCitacion(d, F, formulario),
       frase(d.contexto),
-      conPrefijo(I.uso, d.uso),
-      conPrefijo(I.medio, d.medio),
+      conPrefijo(I.uso, d.uso, O.uso),
+      conPrefijo(I.medio, d.medio, O.medio),
       frase(d.otros)
     ].filter(Boolean).join(' ');
     const social = frase(d.social);
@@ -218,15 +248,17 @@
   /**
    * Compone los dos textos.
    * @param {Object} d Datos del formulario.
-   * @param {Object} F Fragmentos (plantillas/fragmentos.yaml).
+   * @param {Object} F Fragmentos (plantillas/fragmentos.yaml). La variante
+   *   de cada lista la decide d.aportacion (n.º de aportación, de 1 a 5).
    * @param {Object} formulario Catálogo datos/formulario.json.
    * @returns {{resumen: string, indicios: string}}
    */
   function componer(d, F, formulario) {
     const datos = Object.assign({ credit: [] }, d);
+    const elegidos = resolver(F, variante(datos));
     return {
-      resumen: componerResumen(datos, F),
-      indicios: componerIndicios(datos, F, formulario || {})
+      resumen: componerResumen(datos, elegidos),
+      indicios: componerIndicios(datos, elegidos, formulario || {}, F)
     };
   }
 
@@ -250,6 +282,8 @@
   return {
     componer: componer,
     clasificar: clasificar,
+    resolver: resolver,
+    variante: variante,
     formatear: formatear,
     frase: frase,
     inicialMinuscula: inicialMinuscula,

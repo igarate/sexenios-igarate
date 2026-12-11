@@ -58,6 +58,13 @@
     <h2 id="titulo-generador">2 · Formulario</h2>
     <fieldset>
       <legend>Identificación</legend>
+      <div class="campo">
+        <label for="aportacion">Aportación n.º</label>
+        <p class="ayuda" id="ayuda-aportacion">Cada número usa otra redacción de las frases fijas, para que las cinco aportaciones no repitan las mismas fórmulas.</p>
+        <select id="aportacion" aria-describedby="ayuda-aportacion">
+          {% for n in range(1, 6) %}<option value="{{ n }}">{{ n }}</option>{% endfor %}
+        </select>
+      </div>
       {{ campo_texto("titulo", "Título y referencia", ejemplo="Título. Revista, año") }}
       <div class="dos">
         {{ campo_texto("pid", "Identificador persistente", ejemplo="DOI, Handle, ARK o SWHID") }}

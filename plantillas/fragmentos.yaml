@@ -1,66 +1,191 @@
 # Fragmentos fijos con los que se compone el texto.
 # Las llaves {así} se sustituyen por los datos del formulario.
 # Cambie aquí la redacción: el código no contiene frases.
+#
+# VARIANTES DE REDACCIÓN
+# Un fragmento puede ser un texto o una lista de textos. Si es una lista,
+# la aportación n.º 1 usa la primera variante, la n.º 2 la segunda, etc.
+# (al acabarse la lista se vuelve a empezar). Así las cinco aportaciones
+# no repiten las mismas fórmulas.
+# - Todas las variantes de un fragmento deben tener las mismas llaves {…}.
+# - citas_singular y citas_plural van emparejadas: misma posición, mismo verbo.
+# - En una misma posición, percentil y normalizada no deben repetir verbo,
+#   porque suelen aparecer en la misma frase.
+# - metodo, prioridad y uso preceden a lo que escribe la persona usuaria,
+#   que puede ser una frase o un sintagma («gestión del agua (ODS 6)»):
+#   por eso sus variantes son rótulos con dos puntos, válidos en ambos casos.
 
 resumen:
-  identificador: "Identificador: {pid}"
+  identificador:
+    - "Identificador: {pid}"
+    - "Identificador persistente: {pid}"
+    - "Referencia persistente: {pid}"
   completar_avance: "[Completar: avance que aporta y debate científico al que contribuye.]"
-  autoria_unica_roles: "Soy autora o autor único y asumí los roles CRediT de {roles}"
-  autoria_unica: "Soy autora o autor único y asumí la totalidad del trabajo"
-  coautoria_posicion: "Como {posicion}, asumí los roles CRediT de {roles}"
-  coautoria: "Mi contribución comprende los roles CRediT de {roles}"
+  autoria_unica_roles:
+    - "Soy autora o autor único y asumí los roles CRediT de {roles}"
+    - "Como autora o autor único, asumí los roles CRediT de {roles}"
+    - "Firmo la aportación en solitario y asumí los roles CRediT de {roles}"
+    - "Al tratarse de una aportación de autoría única, asumí los roles CRediT de {roles}"
+    - "La aportación es de autoría única y en ella asumí los roles CRediT de {roles}"
+  autoria_unica:
+    - "Soy autora o autor único y asumí la totalidad del trabajo"
+    - "Como autora o autor único, asumí la totalidad del trabajo"
+    - "Firmo la aportación en solitario y asumí la totalidad del trabajo"
+  coautoria_posicion:
+    - "Como {posicion}, asumí los roles CRediT de {roles}"
+    - "En calidad de {posicion}, asumí los roles CRediT de {roles}"
+    - "Como {posicion}, me correspondieron los roles CRediT de {roles}"
+    - "Mi participación como {posicion} abarcó los roles CRediT de {roles}"
+    - "En mi condición de {posicion}, desempeñé los roles CRediT de {roles}"
+  coautoria:
+    - "Mi contribución comprende los roles CRediT de {roles}"
+    - "Mi contribución abarcó los roles CRediT de {roles}"
+    - "En esta coautoría asumí los roles CRediT de {roles}"
+    - "Desempeñé los roles CRediT de {roles}"
   completar_roles: "[Completar: roles CRediT asumidos en la coautoría.]"
   completar_multiple: "[Completar: justifique la autoría múltiple según las prácticas del campo y el tipo y la complejidad de la investigación.]"
-  ia: "Declaración de uso de IA generativa: {texto}"
+  ia:
+    - "Declaración de uso de IA generativa: {texto}"
+    - "Uso de IA generativa: {texto}"
 
 indicios:
+  # Los rótulos de los bloques no llevan variantes: siguen el baremo.
   rotulos:
     progreso: "1. Contribución al progreso del conocimiento"
     cientifico: "2. Impacto científico"
     social: "3. Impacto social"
     abierta: "4. Contribución a la ciencia abierta"
-  metodo: "Aportación metodológica: {texto}"
-  prioridad: "Prioridad temática: {texto}"
-  uso: "Uso: {texto}"
-  medio: "Complementariamente, {texto}"
-  citacion: "Según {fuente}{consulta}, la aportación {piezas}"
+  metodo:
+    - "Aportación metodológica: {texto}"
+    - "Contribución metodológica: {texto}"
+    - "Novedad metodológica: {texto}"
+    - "Avance metodológico: {texto}"
+  prioridad:
+    - "Prioridad temática: {texto}"
+    - "Alineación con prioridades temáticas: {texto}"
+    - "Prioridades temáticas: {texto}"
+    - "Vinculación temática: {texto}"
+  uso:
+    - "Uso: {texto}"
+    - "Indicadores de uso: {texto}"
+    - "Uso de la aportación: {texto}"
+    - "Evidencias de uso: {texto}"
+    - "Datos de uso: {texto}"
+  medio:
+    - "Complementariamente, {texto}"
+    - "Como indicio complementario, {texto}"
+    - "De forma complementaria, {texto}"
+    - "A título complementario, {texto}"
+    - "Como información complementaria sobre el medio, {texto}"
+  citacion:
+    - "Según {fuente}{consulta}, la aportación {piezas}"
+    - "De acuerdo con {fuente}{consulta}, la aportación {piezas}"
+    - "Los datos de {fuente}{consulta} muestran que la aportación {piezas}"
+    - "Conforme a {fuente}{consulta}, la aportación {piezas}"
+    - "En {fuente}{consulta}, la aportación {piezas}"
   consulta: " (consulta {fecha})"
-  citas_singular: "registra {n} cita"
-  citas_plural: "registra {n} citas"
+  citas_singular:
+    - "registra {n} cita"
+    - "acumula {n} cita"
+    - "suma {n} cita"
+    - "ha recibido {n} cita"
+    - "cuenta con {n} cita"
+  citas_plural:
+    - "registra {n} citas"
+    - "acumula {n} citas"
+    - "suma {n} citas"
+    - "ha recibido {n} citas"
+    - "cuenta con {n} citas"
   sin_autocitas: " excluidas las autocitas"
-  percentil: "se sitúa en el {texto}"
-  normalizada: "alcanza un {texto}"
+  percentil:
+    - "se sitúa en el {texto}"
+    - "se ubica en el {texto}"
+    - "alcanza el {texto}"
+    - "se encuentra en el {texto}"
+    - "figura en el {texto}"
+  normalizada:
+    - "alcanza un {texto}"
+    - "presenta un {texto}"
+    - "obtiene un {texto}"
+    - "muestra un {texto}"
+    - "logra un {texto}"
   normalizada_numero: "{indicador} de {valor}"
-  sin_citas: "Por su reciente publicación{consulta}, su recepción se acredita mediante el uso y la adopción"
+  sin_citas:
+    - "Por su reciente publicación{consulta}, su recepción se acredita mediante el uso y la adopción"
+    - "Dada su reciente publicación{consulta}, la recepción de la aportación se acredita mediante indicadores de uso y adopción"
+    - "Al tratarse de una publicación reciente{consulta}, su recepción se documenta a través del uso y la adopción"
   apertura:
-    final: "La versión final puede leerse íntegramente en abierto"
-    diamante: "La aportación se publicó en un medio de acceso abierto diamante"
-    aam: "La versión aceptada puede leerse íntegramente en abierto"
-    preprint: "El preprint puede leerse en abierto"
-    embargo: "La aportación está depositada bajo embargo editorial"
-    metadatos: "Los metadatos de la aportación están depositados"
-  depositada: "La aportación está depositada"
+    final:
+      - "La versión final puede leerse íntegramente en abierto"
+      - "La versión final está disponible en acceso abierto"
+      - "El texto completo de la versión final es de acceso abierto"
+    diamante:
+      - "La aportación se publicó en un medio de acceso abierto diamante"
+      - "La aportación se publicó en acceso abierto diamante"
+      - "El medio de publicación es de acceso abierto diamante"
+    aam:
+      - "La versión aceptada puede leerse íntegramente en abierto"
+      - "La versión aceptada del manuscrito está disponible en acceso abierto"
+      - "El manuscrito aceptado puede consultarse en abierto"
+    preprint:
+      - "El preprint puede leerse en abierto"
+      - "El preprint está disponible en acceso abierto"
+      - "La versión previa (preprint) puede consultarse en abierto"
+    embargo:
+      - "La aportación está depositada bajo embargo editorial"
+      - "La aportación se halla depositada bajo embargo editorial"
+      - "La aportación se encuentra depositada bajo embargo editorial"
+    metadatos:
+      - "Los metadatos de la aportación están depositados"
+      - "Los metadatos de la aportación constan"
+      - "El registro de metadatos de la aportación está disponible"
+  depositada:
+    - "La aportación está depositada"
+    - "La aportación se encuentra depositada"
   en_repositorio: " en {repositorio}"
-  licencia: ", bajo licencia {licencia}"
-  ademas_depositada: "Además, está depositada en {repositorio}"
+  licencia:
+    - ", bajo licencia {licencia}"
+    - ", con licencia {licencia}"
+  ademas_depositada:
+    - "Además, está depositada en {repositorio}"
+    - "También se encuentra depositada en {repositorio}"
+    - "Asimismo, puede consultarse en {repositorio}"
+    - "Se conserva, además, en {repositorio}"
 
 importacion:
   titulo_referencia: "{titulo}. {medio}, {anio}"
   financiacion: "Financiación: {financiadores}."
-  ods: "Se vincula con {ods}."
+  ods:
+    - "Se vincula con {ods}."
+    - "Se relaciona con {ods}."
+    - "Guarda relación con {ods}."
   posicion: "firmante {orden}.º de {total}"
   correspondencia: ", con autoría de correspondencia"
-  colaboracion: "Colaboración internacional entre equipos de {paises}."
+  colaboracion:
+    - "Colaboración internacional entre equipos de {paises}."
+    - "Es fruto de la colaboración internacional entre equipos de {paises}."
+    - "Resulta de una colaboración internacional entre equipos de {paises}."
   fwci: "FWCI (OpenAlex) de {valor}"
   percentil: "percentil {valor} de su campo y año ({cuartil})"
-  quien_cita: "Las citas proceden de trabajos de {paises}{disciplinas}."
+  quien_cita:
+    - "Las citas proceden de trabajos de {paises}{disciplinas}."
+    - "La citan trabajos de {paises}{disciplinas}."
+    - "Los trabajos que la citan proceden de {paises}{disciplinas}."
   quien_cita_paises_muchos: "equipos de {total} países, entre ellos {paises}"
   quien_cita_disciplinas: ", y de disciplinas como {disciplinas}"
   completar_quien_cita: "[Completar: lea las citas clave y describa cómo usan su trabajo.]"
-  doaj: "La revista está incluida en DOAJ."
+  doaj:
+    - "La revista está incluida en DOAJ."
+    - "La revista figura en DOAJ."
   repositorio: "{repositorio} ({detalle})"
-  altmetricas_social: "Según {fuente}{consulta}, la aportación ha recibido menciones en {elementos}."
-  altmetricas_uso: "Según {fuente}{consulta}, la aportación suma {elementos}."
+  altmetricas_social:
+    - "Según {fuente}{consulta}, la aportación ha recibido menciones en {elementos}."
+    - "De acuerdo con {fuente}{consulta}, la aportación se menciona en {elementos}."
+    - "En {fuente}{consulta}, la aportación registra menciones en {elementos}."
+  altmetricas_uso:
+    - "Según {fuente}{consulta}, la aportación suma {elementos}."
+    - "De acuerdo con {fuente}{consulta}, la aportación acumula {elementos}."
+    - "En {fuente}{consulta}, la aportación contabiliza {elementos}."
   completar_altmetricas: "[Completar: identifique los documentos, medios o agentes más relevantes y qué uso hacen de la aportación.]"
 
 cuartiles:

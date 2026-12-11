@@ -66,6 +66,8 @@ La página lleva `noindex` para que no aparezca en buscadores mientras sea un pr
 
 **Cambiar la redacción del texto generado.** Edite `plantillas/fragmentos.yaml`. Después ejecute `python tests/regenerar_esperados.py`, revise el cambio con `git diff tests/esperados/casos.json` y confírmelo junto con el fragmento.
 
+**Variar la redacción entre aportaciones.** En `plantillas/fragmentos.yaml`, un fragmento puede ser un texto o una lista de variantes. El campo «Aportación n.º» del formulario (de 1 a 5) elige la variante: la n.º 1 usa la primera, la n.º 2 la segunda y así sucesivamente; si una lista es más corta, se vuelve a empezar. Para añadir una variante, basta con añadir una línea a la lista. La validación comprueba que todas las variantes de un fragmento usan las mismas llaves `{…}`, que `citas_singular` y `citas_plural` están emparejadas y que los rótulos de los bloques y los cuartiles siguen siendo textos fijos. Las variantes también se aplican a los textos que proponen la importación por DOI y las altmétricas.
+
 **Añadir o cambiar una regla de revisión.** El mensaje y la gravedad van en `reglas/revision.yaml`. La condición va en `estatico/js/revision.js`, con el mismo `id`. Una prueba comprueba que ambos archivos coinciden.
 
 **Actualizar a una nueva convocatoria.** Revise `datos/campos_cneai.json` y `convocatoria.anio` en `config.yaml`.

@@ -24,7 +24,7 @@ CAMPOS_FORMULARIO = {
     "autoria", "posicion", "autjust", "ia", "original", "metodo", "prioridad",
     "lenguaj", "fuente", "fecha", "citas", "norm", "pct", "contexto", "uso",
     "medio", "otros", "social", "apertura", "licencia", "repo", "datos",
-    "credit", "sinauto",
+    "credit", "sinauto", "aportacion",
 }
 
 
@@ -133,18 +133,58 @@ def validar_casos(casos: list[dict[str, Any]],
                 f"Caso {caso['id']}: use un identificador ficticio.")
 
 
+LLAVE = re.compile(r"\{(\w+)\}")
+
+
+def _hojas(nodo: Any, ruta: str = ""):
+    """Recorre los fragmentos y devuelve (ruta, valor) de cada hoja."""
+    if isinstance(nodo, dict):
+        for clave, valor in nodo.items():
+            yield from _hojas(valor, f"{ruta}.{clave}" if ruta else clave)
+    else:
+        yield ruta, nodo
+
+
 def validar_fragmentos(fragmentos: dict[str, Any],
                        formulario: dict[str, Any]) -> None:
-    """Comprueba que no falta ningún fragmento imprescindible."""
+    """Comprueba la estructura de los fragmentos y de sus variantes.
+
+    Un fragmento es un texto o una lista de variantes. Todas las variantes
+    de un fragmento deben usar las mismas llaves, para que cualquiera de
+    ellas reciba los mismos datos.
+    """
     for seccion in ("resumen", "indicios", "importacion", "cuartiles"):
         _exigir(seccion in fragmentos, f"Falta la sección {seccion}.")
+    for ruta, valor in _hojas(fragmentos):
+        if isinstance(valor, list):
+            _exigir(bool(valor) and all(isinstance(v, str) and v.strip() for v in valor),
+                    f"Fragmento {ruta}: la lista de variantes está vacía o tiene huecos.")
+            llaves = {frozenset(LLAVE.findall(v)) for v in valor}
+            _exigir(len(llaves) == 1,
+                    f"Fragmento {ruta}: las variantes no usan las mismas llaves {{…}}.")
+        else:
+            _exigir(isinstance(valor, str),
+                    f"Fragmento {ruta}: debe ser un texto o una lista de textos.")
+    for fija in ("indicios.rotulos", "cuartiles"):
+        seccion, _, sub = fija.partition(".")
+        bloque = fragmentos[seccion][sub] if sub else fragmentos[seccion]
+        _exigir(all(isinstance(v, str) for v in bloque.values()),
+                f"{fija} no admite variantes: deben ser textos fijos.")
     aperturas = {a["id"] for a in formulario["apertura"]}
     _exigir(set(fragmentos["indicios"]["apertura"]) == aperturas,
             "Los fragmentos de apertura no coinciden con datos/formulario.json.")
     _exigir(set(fragmentos["cuartiles"]) == {"Q1", "Q2", "Q3", "Q4"},
             "Deben definirse los cuatro cuartiles.")
-    _exigir("{texto}" in fragmentos["indicios"]["medio"],
-            "El fragmento «medio» debe contener {texto}.")
+    singular = fragmentos["indicios"]["citas_singular"]
+    plural = fragmentos["indicios"]["citas_plural"]
+    _exigir(isinstance(singular, list) == isinstance(plural, list) and
+            (not isinstance(singular, list) or len(singular) == len(plural)),
+            "citas_singular y citas_plural deben tener el mismo número de variantes.")
+    for clave in ("metodo", "prioridad", "uso", "medio"):
+        variantes = fragmentos["indicios"][clave]
+        for variante in variantes if isinstance(variantes, list) else [variantes]:
+            _exigir("{texto}" in variante,
+                    f"El fragmento «{clave}» debe contener {{texto}} en todas sus variantes.")
     for clave in ("altmetricas_social", "altmetricas_uso", "completar_altmetricas"):
         _exigir(clave in fragmentos["importacion"],
                 f"Falta el fragmento importacion.{clave}.")

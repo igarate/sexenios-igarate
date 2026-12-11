@@ -5,6 +5,7 @@
       "id": "articulo",
       "etiqueta": "Artículo científico",
       "datos": {
+        "aportacion": "1",
         "anio": "2023",
         "titulo": "Índice municipal de vulnerabilidad energética con datos censales abiertos. Revista de Estudios Urbanos, 2023",
         "pid": "10.0000/ejemplo.2023.01",
@@ -46,6 +47,7 @@
       "id": "libro",
       "etiqueta": "Monografía",
       "datos": {
+        "aportacion": "2",
         "anio": "2022",
         "titulo": "Redes de imprenta y circulación de saberes técnicos en la Europa meridional (1780–1830). Editorial universitaria, 2022",
         "pid": "10.0000/ejemplo.2022.02",
@@ -88,6 +90,7 @@
       "id": "dataset",
       "etiqueta": "Dataset y software",
       "datos": {
+        "aportacion": "3",
         "anio": "2024",
         "titulo": "OpenHydroGrid: conjunto de datos y simulador de redes de riego. Zenodo, 2024",
         "pid": "10.0000/ejemplo.2024.03",
@@ -130,6 +133,7 @@
       "id": "informe",
       "etiqueta": "Informe técnico",
       "datos": {
+        "aportacion": "4",
         "anio": "2025",
         "titulo": "Evaluación ex ante de zonas de bajas emisiones. Serie de informes técnicos, 2025",
         "pid": "10.0000/ejemplo.2025.04",
