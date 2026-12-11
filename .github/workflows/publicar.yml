@@ -38,7 +38,7 @@ jobs:
       - name: Generar el sitio
         run: PYTHONPATH=src python -m sexenios.construir
       - name: Guardar el sitio para publicarlo
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: sitio
 
