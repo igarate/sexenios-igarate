@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if not config.sitio.indexable %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <title>{% block titulo %}{{ config.sitio.titulo }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <p class="aviso-prototipo">{{ config.sitio.aviso }}</p>
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>{{ config.sitio.titulo }}</h1>
+      <p class="subtitulo">Breve resumen e indicios de calidad e impacto · convocatoria {{ config.convocatoria.anio }} · versión {{ config.sitio.version }}</p>
+    </div>
+  </header>
+  <main class="contenedor">
+    {% block contenido %}{% endblock %}
+  </main>
+  <footer class="pie">
+    <div class="contenedor">
+      <p>{{ config.atribucion.texto }} <a href="{{ config.atribucion.url }}" target="_blank" rel="noopener">Ver el original</a>.</p>
+      <p>Los datos se consultan al momento en Crossref, OpenAlex y OpenCitations. El borrador se guarda solo en este navegador.</p>
+      {% if config.sitio.formulario_comentarios %}<p><a href="{{ config.sitio.formulario_comentarios }}" target="_blank" rel="noopener">Envíenos sus comentarios sobre el prototipo</a></p>{% endif %}
+      {% if config.sitio.contacto %}<p>Contacto: <a href="mailto:{{ config.sitio.contacto }}">{{ config.sitio.contacto }}</a></p>{% endif %}
+      <p class="nota">Generado el {{ generado }}.</p>
+    </div>
+  </footer>
+  <script type="application/json" id="sx-datos">{{ datos_json | safe }}</script>
+  <script src="js/composicion.js"></script>
+  <script src="js/revision.js"></script>
+  <script src="js/captura.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

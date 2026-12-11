@@ -1,0 +1,157 @@
+{% extends "base.html.j2" %}
+
+{% macro campo_texto(id, etiqueta, ayuda="", opcional=false, filas=0, ejemplo="") %}
+<div class="campo">
+  <label for="{{ id }}">{{ etiqueta }}{% if opcional %} <span class="nota">(opcional)</span>{% endif %}</label>
+  {% if ayuda %}<p class="ayuda" id="ayuda-{{ id }}">{{ ayuda }}</p>{% endif %}
+  {% if filas %}
+  <textarea id="{{ id }}" rows="{{ filas }}"{% if ayuda %} aria-describedby="ayuda-{{ id }}"{% endif %}{% if ejemplo %} placeholder="{{ ejemplo }}"{% endif %}></textarea>
+  {% else %}
+  <input id="{{ id }}" type="text"{% if ayuda %} aria-describedby="ayuda-{{ id }}"{% endif %}{% if ejemplo %} placeholder="{{ ejemplo }}"{% endif %}>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro desplegable(id, etiqueta, opciones) %}
+<div class="campo">
+  <label for="{{ id }}">{{ etiqueta }}</label>
+  <select id="{{ id }}">
+    <option value="">Seleccionar</option>
+    {% for o in opciones %}<option value="{{ o.id }}">{{ o.get("nombre") or o.id }}</option>{% endfor %}
+  </select>
+</div>
+{% endmacro %}
+
+{% block contenido %}
+<section class="banda" aria-labelledby="titulo-captura">
+  <div class="barra-modos">
+    <h2 id="titulo-captura">1 · Datos de la aportación</h2>
+    <div class="modos" role="group" aria-label="Modo de trabajo">
+      <button type="button" class="chip" data-modo="captura" aria-pressed="true">Con captura de datos</button>
+      <button type="button" class="chip" data-modo="simple" aria-pressed="false">Formulario simple</button>
+      <button type="button" class="chip vaciar">Vaciar formulario</button>
+    </div>
+  </div>
+  <div id="captura">
+    <form id="form-captura" class="captura" novalidate>
+      <div class="campo">
+        <label for="doi">DOI de la aportación</label>
+        <input id="doi" type="text" inputmode="url" placeholder="10.1038/520429a" autocomplete="off">
+      </div>
+      <div class="campo">
+        <label for="orcid">Su ORCID <span class="nota">(opcional, para identificarle y excluir sus autocitas)</span></label>
+        <input id="orcid" type="text" placeholder="0000-0000-0000-0000" autocomplete="off">
+      </div>
+      <button id="consultar" class="boton" type="submit">Consultar</button>
+    </form>
+    <p id="estado-captura" class="estado" role="status" aria-live="polite"></p>
+  </div>
+  <div class="ejemplos">
+    <span class="nota">Cargar un ejemplo con datos simulados:</span>
+    {% for c in datos.casos %}<button type="button" class="chip" data-ejemplo="{{ c.id }}">{{ c.etiqueta }}</button>{% endfor %}
+  </div>
+  <div id="ficha" hidden></div>
+</section>
+
+<section class="banda rejilla-generador" aria-labelledby="titulo-generador">
+  <form id="formulario" novalidate>
+    <h2 id="titulo-generador">2 · Formulario</h2>
+    <fieldset>
+      <legend>Identificación</legend>
+      {{ campo_texto("titulo", "Título y referencia", ejemplo="Título. Revista, año") }}
+      <div class="dos">
+        {{ campo_texto("pid", "Identificador persistente", ejemplo="DOI, Handle, ARK o SWHID") }}
+        {{ campo_texto("anio", "Año de publicación") }}
+      </div>
+      <div class="dos">
+        {{ campo_texto("lengua", "Lengua de publicación") }}
+        {{ desplegable("campo", "Campo CNEAI", catalogo.campos) }}
+      </div>
+      {{ desplegable("tipo", "Tipología", catalogo.tipologias) }}
+      <p id="clasificacion" class="clasificacion" aria-live="polite"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Breve resumen</legend>
+      {{ campo_texto("avance", "Avance que aporta", "Qué aporta y a qué debate científico contribuye, con sus palabras (no el abstract).", filas=4) }}
+      {{ campo_texto("origen", "Origen y colaboración", "Proyecto, financiación, colaboraciones.", opcional=true, filas=2) }}
+      <div class="dos">
+        {{ desplegable("autoria", "Autoría", formulario.autoria) }}
+        {{ campo_texto("posicion", "Posición o función", opcional=true, ejemplo="Segunda firmante") }}
+      </div>
+      {{ campo_texto("autjust", "Justificación de la coautoría", opcional=true, filas=2) }}
+      <div class="campo">
+        <span class="etiqueta">Roles CRediT asumidos</span>
+        <div id="credit" class="casillas">
+          {% for r in formulario.credit %}<label class="casilla"><input type="checkbox" value="{{ r }}"> {{ r }}</label>{% endfor %}
+        </div>
+      </div>
+      {{ campo_texto("ia", "Uso de IA generativa", "Si la convocatoria lo pide o si la utilizó.", opcional=true, filas=2) }}
+    </fieldset>
+
+    <fieldset>
+      <legend>1 · Progreso del conocimiento</legend>
+      {{ campo_texto("original", "Originalidad e innovación", filas=2) }}
+      {{ campo_texto("metodo", "Aportación metodológica", opcional=true, filas=2) }}
+      {{ campo_texto("prioridad", "Prioridad temática u ODS", opcional=true, filas=2) }}
+      {{ campo_texto("lenguaj", "Justificación de la lengua", opcional=true, filas=2) }}
+    </fieldset>
+
+    <fieldset>
+      <legend>2 · Impacto científico</legend>
+      <div class="dos">
+        {{ desplegable("fuente", "Fuente única de citación", formulario.fuentes_citacion) }}
+        {{ campo_texto("fecha", "Fecha de consulta", ejemplo="dd/mm/aaaa") }}
+      </div>
+      <div class="tres">
+        {{ campo_texto("citas", "Citas") }}
+        {{ campo_texto("norm", "Citación normalizada", ejemplo="2,42") }}
+        {{ campo_texto("pct", "Percentil de la aportación", ejemplo="percentil 91 de su campo y año") }}
+      </div>
+      <label class="casilla"><input type="checkbox" id="sinauto"> El recuento excluye mis autocitas</label>
+      {{ campo_texto("contexto", "Quién cita y cómo", opcional=true, filas=3) }}
+      {{ campo_texto("uso", "Uso de la aportación", "Descargas, lectores, adopción; con países o instituciones.", opcional=true, filas=2) }}
+      {{ campo_texto("medio", "Calidad e impacto del medio", "Solo como complemento.", opcional=true, filas=2) }}
+      {{ campo_texto("otros", "Otros indicios", opcional=true, filas=2) }}
+    </fieldset>
+
+    <fieldset>
+      <legend>3 · Impacto social</legend>
+      {{ campo_texto("social", "Menciones y usos no académicos", "Políticas públicas, patentes, prensa, transferencia.", opcional=true, filas=3) }}
+    </fieldset>
+
+    <fieldset>
+      <legend>4 · Ciencia abierta</legend>
+      <div class="dos">
+        {{ desplegable("apertura", "Grado de apertura", formulario.apertura) }}
+        {{ campo_texto("licencia", "Licencia", ejemplo="CC BY 4.0") }}
+      </div>
+      {{ campo_texto("repo", "Repositorio y enlace", ejemplo=config.repositorio_institucional.nombre ~ " (Handle " ~ config.repositorio_institucional.prefijo_handle ~ "/…)") }}
+      {{ campo_texto("datos", "Datos, código y otros indicios FAIR", opcional=true, filas=2) }}
+    </fieldset>
+    <label class="casilla"><input type="checkbox" id="rotulos" checked> Incluir los rótulos de los cuatro bloques</label>
+  </form>
+
+  <aside class="salida" aria-label="Texto generado">
+    <div class="pegajoso">
+      <h2>3 · Texto generado</h2>
+      <section class="caja-salida">
+        <div class="encabezado-salida"><h3>Breve resumen</h3><span id="c-res" class="nota"></span></div>
+        <div id="m-res" class="medidor"><i></i></div>
+        <pre id="o-res" class="texto"></pre>
+        <button type="button" class="boton" data-copiar="o-res">Copiar resumen</button>
+      </section>
+      <section class="caja-salida">
+        <div class="encabezado-salida"><h3>Indicios de calidad e impacto</h3><span id="c-ind" class="nota"></span></div>
+        <div id="m-ind" class="medidor"><i></i></div>
+        <pre id="o-ind" class="texto"></pre>
+        <button type="button" class="boton" data-copiar="o-ind">Copiar indicios</button>
+      </section>
+      <section class="caja-salida">
+        <div class="encabezado-salida"><h3>Revisión</h3><span id="c-rev" class="nota"></span></div>
+        <ul id="revision" class="revision"></ul>
+      </section>
+    </div>
+  </aside>
+</section>
+{% endblock %}
