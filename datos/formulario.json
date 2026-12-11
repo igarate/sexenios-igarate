@@ -1,0 +1,189 @@
+{
+  "_descripcion": "Opciones de los desplegables y casillas del formulario. Editar aquí, no en el código.",
+  "autoria": [
+    {
+      "id": "unica",
+      "nombre": "Autoría única"
+    },
+    {
+      "id": "co",
+      "nombre": "Coautoría"
+    },
+    {
+      "id": "multi",
+      "nombre": "Autoría múltiple (equipo amplio)"
+    }
+  ],
+  "credit": [
+    "Conceptualización",
+    "Metodología",
+    "Software",
+    "Validación",
+    "Análisis formal",
+    "Investigación",
+    "Recursos",
+    "Curación de datos",
+    "Redacción – borrador original",
+    "Redacción – revisión y edición",
+    "Visualización",
+    "Supervisión",
+    "Administración del proyecto",
+    "Adquisición de fondos"
+  ],
+  "credit_desde_openalex": {
+    "conceptualization": "Conceptualización",
+    "methodology": "Metodología",
+    "software": "Software",
+    "validation": "Validación",
+    "formal-analysis": "Análisis formal",
+    "investigation": "Investigación",
+    "resources": "Recursos",
+    "data-curation": "Curación de datos",
+    "writing-original-draft": "Redacción – borrador original",
+    "writing-review-editing": "Redacción – revisión y edición",
+    "visualization": "Visualización",
+    "supervision": "Supervisión",
+    "project-administration": "Administración del proyecto",
+    "funding-acquisition": "Adquisición de fondos"
+  },
+  "fuentes_citacion": [
+    {
+      "id": "Web of Science / InCites",
+      "corto": "Web of Science",
+      "normalizada": "CNCI"
+    },
+    {
+      "id": "Scopus / SciVal",
+      "corto": "Scopus",
+      "normalizada": "FWCI"
+    },
+    {
+      "id": "Dimensions",
+      "corto": "Dimensions",
+      "normalizada": "FCR"
+    },
+    {
+      "id": "OpenAlex",
+      "corto": "OpenAlex",
+      "normalizada": "FWCI (OpenAlex)"
+    },
+    {
+      "id": "OpenCitations",
+      "corto": "OpenCitations",
+      "normalizada": ""
+    },
+    {
+      "id": "Dialnet Métricas",
+      "corto": "Dialnet Métricas",
+      "normalizada": ""
+    },
+    {
+      "id": "Google Académico (depurado)",
+      "corto": "Google Académico",
+      "normalizada": ""
+    },
+    {
+      "id": "ninguna",
+      "corto": "",
+      "normalizada": "",
+      "nombre": "Sin citas todavía (aportación reciente)"
+    }
+  ],
+  "apertura": [
+    {
+      "id": "final",
+      "nombre": "Versión final en abierto"
+    },
+    {
+      "id": "diamante",
+      "nombre": "Revista o editorial diamante"
+    },
+    {
+      "id": "aam",
+      "nombre": "Versión aceptada en abierto"
+    },
+    {
+      "id": "preprint",
+      "nombre": "Preprint en abierto"
+    },
+    {
+      "id": "embargo",
+      "nombre": "Depositada bajo embargo"
+    },
+    {
+      "id": "metadatos",
+      "nombre": "Solo metadatos depositados"
+    }
+  ],
+  "lenguas_openalex": {
+    "es": "Español",
+    "en": "Inglés",
+    "ca": "Catalán",
+    "gl": "Gallego",
+    "eu": "Euskera",
+    "fr": "Francés",
+    "pt": "Portugués",
+    "it": "Italiano",
+    "de": "Alemán"
+  },
+  "tipos_desde_crossref": {
+    "journal-article": "articulo",
+    "article": "articulo",
+    "review": "articulo",
+    "book": "libro",
+    "monograph": "libro",
+    "edited-book": "libro",
+    "book-chapter": "capitulo",
+    "proceedings-article": "congreso",
+    "dataset": "dataset",
+    "report": "informe",
+    "software": "software"
+  },
+  "ods": [
+    "Fin de la pobreza",
+    "Hambre cero",
+    "Salud y bienestar",
+    "Educación de calidad",
+    "Igualdad de género",
+    "Agua limpia y saneamiento",
+    "Energía asequible y no contaminante",
+    "Trabajo decente y crecimiento económico",
+    "Industria, innovación e infraestructura",
+    "Reducción de las desigualdades",
+    "Ciudades y comunidades sostenibles",
+    "Producción y consumo responsables",
+    "Acción por el clima",
+    "Vida submarina",
+    "Vida de ecosistemas terrestres",
+    "Paz, justicia e instituciones sólidas",
+    "Alianzas para lograr los objetivos"
+  ],
+  "disciplinas_openalex": {
+    "Agricultural and Biological Sciences": "Ciencias Agrarias y Biológicas",
+    "Arts and Humanities": "Artes y Humanidades",
+    "Biochemistry, Genetics and Molecular Biology": "Bioquímica, Genética y Biología Molecular",
+    "Business, Management and Accounting": "Empresa, Gestión y Contabilidad",
+    "Chemical Engineering": "Ingeniería Química",
+    "Chemistry": "Química",
+    "Computer Science": "Informática",
+    "Decision Sciences": "Ciencias de la Decisión",
+    "Dentistry": "Odontología",
+    "Earth and Planetary Sciences": "Ciencias de la Tierra y Planetarias",
+    "Economics, Econometrics and Finance": "Economía, Econometría y Finanzas",
+    "Energy": "Energía",
+    "Engineering": "Ingeniería",
+    "Environmental Science": "Ciencias Ambientales",
+    "Health Professions": "Profesiones Sanitarias",
+    "Immunology and Microbiology": "Inmunología y Microbiología",
+    "Materials Science": "Ciencia de Materiales",
+    "Mathematics": "Matemáticas",
+    "Medicine": "Medicina",
+    "Neuroscience": "Neurociencia",
+    "Nursing": "Enfermería",
+    "Pharmacology, Toxicology and Pharmaceutics": "Farmacología, Toxicología y Farmacia",
+    "Physics and Astronomy": "Física y Astronomía",
+    "Psychology": "Psicología",
+    "Social Sciences": "Ciencias Sociales",
+    "Veterinary": "Veterinaria"
+  }
+}

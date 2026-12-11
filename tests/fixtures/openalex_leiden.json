@@ -1,0 +1,277 @@
+{
+ "id": "https://openalex.org/W2068452509",
+ "doi": "https://doi.org/10.1038/520429a",
+ "title": "Bibliometrics: The Leiden Manifesto for research metrics",
+ "display_name": "Bibliometrics: The Leiden Manifesto for research metrics",
+ "publication_year": 2015,
+ "language": "en",
+ "type": "article",
+ "authorships": [
+  {
+   "author": {
+    "id": "https://openalex.org/A5112300130",
+    "display_name": "Diana M. Hicks",
+    "orcid": "https://orcid.org/0000-0002-0264-4307"
+   },
+   "institutions": [
+    {
+     "id": "https://openalex.org/I130701444",
+     "display_name": "Georgia Institute of Technology",
+     "country_code": "US"
+    }
+   ],
+   "countries": [
+    "US"
+   ],
+   "is_corresponding": true,
+   "contributor_roles": []
+  },
+  {
+   "author": {
+    "id": "https://openalex.org/A5084961610",
+    "display_name": "Paul F. Wouters",
+    "orcid": "https://orcid.org/0000-0002-4324-5732"
+   },
+   "institutions": [
+    {
+     "id": "https://openalex.org/I121797337",
+     "display_name": "Leiden University",
+     "country_code": "NL"
+    }
+   ],
+   "countries": [
+    "NL"
+   ],
+   "is_corresponding": false,
+   "contributor_roles": []
+  },
+  {
+   "author": {
+    "id": "https://openalex.org/A5027467000",
+    "display_name": "Ludo Waltman",
+    "orcid": "https://orcid.org/0000-0001-8249-1752"
+   },
+   "institutions": [
+    {
+     "id": "https://openalex.org/I121797337",
+     "display_name": "Leiden University",
+     "country_code": "NL"
+    }
+   ],
+   "countries": [
+    "NL"
+   ],
+   "is_corresponding": false,
+   "contributor_roles": []
+  },
+  {
+   "author": {
+    "id": "https://openalex.org/A5009885982",
+    "display_name": "Sarah de Rijcke",
+    "orcid": "https://orcid.org/0000-0003-4652-0362"
+   },
+   "institutions": [
+    {
+     "id": "https://openalex.org/I121797337",
+     "display_name": "Leiden University",
+     "country_code": "NL"
+    }
+   ],
+   "countries": [
+    "NL"
+   ],
+   "is_corresponding": false,
+   "contributor_roles": []
+  },
+  {
+   "author": {
+    "id": "https://openalex.org/A5030682192",
+    "display_name": "Ismael Ràfols",
+    "orcid": "https://orcid.org/0000-0002-6527-7778"
+   },
+   "institutions": [
+    {
+     "id": "https://openalex.org/I134820265",
+     "display_name": "Consejo Superior de Investigaciones Científicas",
+     "country_code": "ES"
+    },
+    {
+     "id": "https://openalex.org/I60053951",
+     "display_name": "Universitat Politècnica de València",
+     "country_code": "ES"
+    }
+   ],
+   "countries": [
+    "ES"
+   ],
+   "is_corresponding": false,
+   "contributor_roles": []
+  }
+ ],
+ "primary_location": {
+  "id": "doi:10.1038/520429a",
+  "is_oa": false,
+  "landing_page_url": "https://doi.org/10.1038/520429a",
+  "pdf_url": null,
+  "source": {
+   "id": "https://openalex.org/S137773608",
+   "display_name": "Nature",
+   "type": "journal",
+   "issn_l": "0028-0836",
+   "issn": [
+    "0028-0836",
+    "1476-4687"
+   ],
+   "is_in_doaj": false
+  },
+  "license": null,
+  "version": "publishedVersion"
+ },
+ "best_oa_location": null,
+ "locations": [
+  {
+   "id": "doi:10.1038/520429a",
+   "is_oa": false,
+   "landing_page_url": "https://doi.org/10.1038/520429a",
+   "pdf_url": null,
+   "source": {
+    "id": "https://openalex.org/S137773608",
+    "display_name": "Nature",
+    "type": "journal",
+    "issn_l": "0028-0836",
+    "issn": [
+     "0028-0836",
+     "1476-4687"
+    ],
+    "is_in_doaj": false
+   },
+   "license": null,
+   "version": "publishedVersion"
+  },
+  {
+   "id": "pmid:25903611",
+   "is_oa": false,
+   "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/25903611",
+   "pdf_url": null,
+   "source": {
+    "id": "https://openalex.org/S4306525036",
+    "display_name": "PubMed",
+    "type": "repository",
+    "issn_l": null,
+    "issn": null,
+    "is_in_doaj": false
+   },
+   "license": null,
+   "version": "publishedVersion"
+  },
+  {
+   "id": "pmh:oai:alma.31UKB_LEU:9940741688802711",
+   "is_oa": false,
+   "landing_page_url": "https://scholarlypublications.universiteitleiden.nl/handle/1887/3196765",
+   "pdf_url": null,
+   "source": {
+    "id": "https://openalex.org/S4306400850",
+    "display_name": "Leiden Repository (Leiden University)",
+    "type": "repository",
+    "issn_l": null,
+    "issn": null,
+    "is_in_doaj": false
+   },
+   "license": null,
+   "version": "submittedVersion"
+  },
+  {
+   "id": "pmh:oai:digital.csic.es:10261/132304",
+   "is_oa": false,
+   "landing_page_url": "http://hdl.handle.net/10261/132304",
+   "pdf_url": null,
+   "source": {
+    "id": "https://openalex.org/S4306400616",
+    "display_name": "DIGITAL.CSIC (Spanish National Research Council (CSIC))",
+    "type": "repository",
+    "issn_l": null,
+    "issn": null,
+    "is_in_doaj": false
+   },
+   "license": null,
+   "version": "submittedVersion"
+  },
+  {
+   "id": "pmh:oai:scholarlypublications.universiteitleiden.nl:9940741688802711",
+   "is_oa": false,
+   "landing_page_url": "https://hdl.handle.net/1887/3196765",
+   "pdf_url": null,
+   "source": {
+    "id": "https://openalex.org/S4306400850",
+    "display_name": "Leiden Repository (Leiden University)",
+    "type": "repository",
+    "issn_l": null,
+    "issn": null,
+    "is_in_doaj": false
+   },
+   "license": null,
+   "version": "submittedVersion"
+  }
+ ],
+ "open_access": {
+  "is_oa": false,
+  "oa_status": "closed",
+  "oa_url": null,
+  "any_repository_has_fulltext": false
+ },
+ "cited_by_count": 4181,
+ "fwci": 567.0667,
+ "citation_normalized_percentile": {
+  "value": 0.99997428,
+  "is_in_top_1_percent": true,
+  "is_in_top_10_percent": true
+ },
+ "counts_by_year": [
+  {
+   "year": 2026,
+   "cited_by_count": 927
+  },
+  {
+   "year": 2025,
+   "cited_by_count": 489
+  },
+  {
+   "year": 2024,
+   "cited_by_count": 405
+  },
+  {
+   "year": 2023,
+   "cited_by_count": 370
+  },
+  {
+   "year": 2022,
+   "cited_by_count": 364
+  },
+  {
+   "year": 2021,
+   "cited_by_count": 325
+  },
+  {
+   "year": 2020,
+   "cited_by_count": 303
+  },
+  {
+   "year": 2019,
+   "cited_by_count": 334
+  },
+  {
+   "year": 2018,
+   "cited_by_count": 245
+  }
+ ],
+ "sustainable_development_goals": [],
+ "funders": [],
+ "is_retracted": false,
+ "primary_topic": {
+  "field": {
+   "display_name": "Social Sciences"
+  }
+ },
+ "abstract_inverted_index": null,
+ "_nota": "Respuesta real de api.openalex.org (10/12/2026), recortada a los campos que usa la aplicación."
+}

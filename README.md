@@ -1,0 +1,97 @@
+# Bibliometría narrativa para sexenios · prototipo
+
+> **Prototipo en pruebas.** No es un servicio de la Biblioteca Universitaria de la ULPGC ni una fuente oficial. Los textos que genera son borradores: la persona solicitante debe verificarlos y contrastarlos siempre con la convocatoria y la Resolución de criterios de la CNEAI vigentes.
+
+Herramienta web para redactar el **«Breve resumen»** y los **«Indicios de calidad e impacto»** de las aportaciones a los sexenios de investigación, con la ficha de cada aportación consultada al momento a partir de su DOI.
+
+Está inspirada en [*Bibliometría narrativa para sexenios de investigación*](https://github.com/adelvaz/bibliometria-narrativa), de Ángel M. Delgado-Vázquez (CC BY 4.0). De esa obra proceden, adaptados, el catálogo de campos CNEAI y los casos de ejemplo con datos simulados. El código de este repositorio es nuevo.
+
+## Cómo funciona
+
+```
+config.yaml · datos/ · plantillas/ · reglas/      (lo que se edita)
+        │
+        ▼
+GitHub Actions: pytest ──► sexenios.construir (Jinja2) ──► sitio/ ──► GitHub Pages
+                                                            │
+Navegador de la persona usuaria ◄───────────────────────────┘
+  · consulta Crossref, OpenAlex y OpenCitations por DOI (ficha en vivo)
+  · compone el texto con composicion.js y lo revisa con revision.js
+  · guarda el borrador solo en su navegador (localStorage)
+```
+
+- **Python** valida los catálogos, ejecuta las pruebas y genera un sitio estático.
+- **JavaScript mínimo** compone el texto en el navegador mientras se escribe.
+- **Ningún dato de personas investigadoras se guarda en el repositorio.** La ficha se consulta al momento y desaparece al cerrar la página.
+
+## Estructura
+
+| Carpeta o archivo | Contenido | ¿Se edita? |
+|---|---|---|
+| `config.yaml` | Título, aviso, límite de caracteres, repositorio institucional, enlace de comentarios | Sí |
+| `datos/campos_cneai.json` | Campos y subcampos CNEAI, tipologías preferentes y extraordinarias | Con cada convocatoria |
+| `datos/formulario.json` | Opciones de los desplegables, roles CRediT, ODS, traducciones | Rara vez |
+| `datos/casos_ejemplo.json` | Cuatro ejemplos con datos simulados | Opcional |
+| `plantillas/fragmentos.yaml` | **Todas las frases fijas** con las que se compone el texto | Sí |
+| `reglas/revision.yaml` | Gravedad y mensaje de cada regla del panel «Revisión» | Sí |
+| `plantillas/sitio/` | Plantillas Jinja2 de la página | Para cambiar el diseño |
+| `estatico/css`, `estatico/js` | Estilos (identidad ULPGC) y lógica del navegador | Para cambiar el comportamiento |
+| `src/sexenios/` | Carga, validación y generación del sitio | Rara vez |
+| `tests/` | Pruebas con pytest, respuestas reales de las API y salidas esperadas | Al cambiar el código |
+
+## Trabajar en local (Antigravity)
+
+Requisitos: Python 3.11 o superior y Node.js 20 o superior (Node solo se usa en las pruebas).
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate    · macOS/Linux: source .venv/bin/activate
+pip install -r requirements-dev.txt
+pip install -e .                         # instala el paquete en modo edición
+
+pytest                                   # pruebas
+python -m sexenios.construir             # genera sitio/
+python -m http.server 8000 -d sitio      # vista previa en http://localhost:8000
+```
+
+## Publicar en GitHub
+
+1. Cree en GitHub un repositorio **público** llamado `sexenios-igarate` y suba este contenido a la rama `main`.
+2. En el repositorio, vaya a **Settings › Pages** y, en *Build and deployment › Source*, elija **GitHub Actions**.
+3. Cada `push` a `main` ejecuta las pruebas y, si pasan, publica el sitio en `https://<su-usuario>.github.io/sexenios-igarate/`.
+
+La página lleva `noindex` para que no aparezca en buscadores mientras sea un prototipo (`indexable` en `config.yaml`).
+
+## Tareas habituales
+
+**Cambiar la redacción del texto generado.** Edite `plantillas/fragmentos.yaml`. Después ejecute `python tests/regenerar_esperados.py`, revise el cambio con `git diff tests/esperados/casos.json` y confírmelo junto con el fragmento.
+
+**Añadir o cambiar una regla de revisión.** El mensaje y la gravedad van en `reglas/revision.yaml`. La condición va en `estatico/js/revision.js`, con el mismo `id`. Una prueba comprueba que ambos archivos coinciden.
+
+**Actualizar a una nueva convocatoria.** Revise `datos/campos_cneai.json` y `convocatoria.anio` en `config.yaml`.
+
+**Recoger comentarios.** Ponga la URL de un formulario breve en `sitio.formulario_comentarios` y aparecerá un enlace al pie de la página.
+
+## Paso a un servidor institucional
+
+El sitio generado es autocontenido y usa rutas relativas. Para servirlo desde la ULPGC:
+
+1. Cambie en `config.yaml` lo que proceda (aviso, contacto, `indexable`).
+2. En `.github/workflows/publicar.yml`, sustituya solo el trabajo `desplegar` por una copia de `sitio/` al servidor (SFTP o rsync, con las credenciales en *Secrets*). El trabajo `construir` no cambia.
+
+## Limitaciones conocidas
+
+- Las citas de **Scopus y Web of Science** y los indicadores de las revistas (JIF, SJR) no pueden importarse: la ficha ofrece enlaces y la cifra se escribe a mano, con su fecha de consulta.
+- OpenAlex limita el uso gratuito sin clave por dirección IP. Cada persona consulta desde su navegador, de modo que el uso normal queda muy por debajo. **No ponga claves de API en este repositorio**: el sitio es público y quedarían a la vista.
+- La minúscula inicial tras prefijos («Prioridad temática: …») respeta siglas y palabras con mayúsculas internas, pero no puede reconocer todos los nombres propios.
+- Las disciplinas de quienes citan son los campos de OpenAlex, traducidos al español.
+
+## Fundamentos
+
+- Hicks, D., Wouters, P., Waltman, L., de Rijcke, S. y Rafols, I. (2015). The Leiden Manifesto for research metrics. *Nature*, 520, 429–431. https://doi.org/10.1038/520429a
+- Torres-Salinas, D. (2023). Entre métricas y narraciones: definición y aplicaciones de la «Bibliometría Narrativa». https://doi.org/10.5281/zenodo.8399905
+- Torres-Salinas, D., Orduña-Malea, E., Delgado-Vázquez, Á. y Arroyo-Machado, W. (2024). *Fundamentos de Bibliometría Narrativa*. https://doi.org/10.5281/zenodo.10512837
+
+## Licencia
+
+Pendiente de decidir. Propuesta: MIT para el código y CC BY 4.0 para los textos y datos. Las partes adaptadas de la obra de Delgado-Vázquez mantienen su licencia CC BY 4.0 y su atribución.

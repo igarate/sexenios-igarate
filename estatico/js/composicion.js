@@ -1,0 +1,261 @@
+/**
+ * Composición del «Breve resumen» y de los «Indicios de calidad e impacto».
+ *
+ * Módulo puro: no toca el DOM. Recibe los datos del formulario y los
+ * fragmentos de texto (plantillas/fragmentos.yaml) y devuelve el texto.
+ * Funciona en el navegador (window.SxComposicion) y en Node (pruebas).
+ */
+(function (raiz, fabrica) {
+  'use strict';
+  const modulo = fabrica();
+  if (typeof module === 'object' && module.exports) {
+    module.exports = modulo;
+  } else {
+    raiz.SxComposicion = modulo;
+  }
+}(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  /** Sustituye {clave} por valores[clave]. */
+  function formatear(plantilla, valores) {
+    return String(plantilla).replace(/\{(\w+)\}/g, function (todo, clave) {
+      return valores && valores[clave] != null ? String(valores[clave]) : '';
+    });
+  }
+
+  /** Quita tildes y pasa a minúsculas, para comparar textos. */
+  function normalizar(texto) {
+    return String(texto || '')
+      .normalize('NFD')
+      .replace(/[̀-ͯ]/g, '')
+      .toLowerCase()
+      .trim();
+  }
+
+  /** Mayúscula inicial y punto final, si faltan. */
+  function frase(texto) {
+    let t = String(texto || '').trim();
+    if (!t) {
+      return '';
+    }
+    t = t.charAt(0).toUpperCase() + t.slice(1);
+    return /[.!?…]["»”)\]]*$/.test(t) ? t : t + '.';
+  }
+
+  /**
+   * Minúscula inicial para encajar un texto tras un prefijo, salvo si la
+   * primera palabra es una sigla, contiene mayúsculas internas o cifras
+   * (ODS, OpenAlex, H2020...).
+   */
+  function inicialMinuscula(texto) {
+    const t = String(texto || '').trim();
+    const primera = t.split(/[\s,;:.()]/)[0];
+    if (!primera) {
+      return t;
+    }
+    const protegida = /^[A-ZÁÉÍÓÚÑÜ]{2,}/.test(primera) ||
+      /.[A-ZÁÉÍÓÚÑÜ]/.test(primera) ||
+      /\d/.test(primera);
+    return protegida ? t : t.charAt(0).toLowerCase() + t.slice(1);
+  }
+
+  /**
+   * Antepone el prefijo de una plantilla («Complementariamente, {texto}»)
+   * salvo que el texto ya empiece por él.
+   */
+  function conPrefijo(plantilla, texto) {
+    const t = String(texto || '').trim();
+    if (!t) {
+      return '';
+    }
+    const prefijo = String(plantilla).split('{texto}')[0];
+    const nucleo = normalizar(prefijo).replace(/[\s,:;]+$/, '');
+    if (nucleo && normalizar(t).startsWith(nucleo)) {
+      return frase(t);
+    }
+    return frase(formatear(plantilla, { texto: inicialMinuscula(t) }));
+  }
+
+  /** Une elementos con comas y «y» (o «e» ante /i/). */
+  function unir(elementos) {
+    const lista = (elementos || []).filter(Boolean);
+    if (lista.length < 2) {
+      return lista[0] || '';
+    }
+    const ultimo = lista[lista.length - 1];
+    const conjuncion = /^h?[iíIÍ](?![aeiouáéíóú])/i.test(ultimo) ? ' e ' : ' y ';
+    return lista.slice(0, -1).join(', ') + conjuncion + ultimo;
+  }
+
+  /** Convierte «1.480» o «24» en número; null si no es un recuento. */
+  function numero(texto) {
+    const limpio = String(texto || '').trim().replace(/\./g, '').replace(',', '.');
+    return /^\d+(\.\d+)?$/.test(limpio) ? Number(limpio) : null;
+  }
+
+  function buscarFuente(formulario, id) {
+    return (formulario.fuentes_citacion || []).find(function (f) {
+      return f.id === id;
+    }) || null;
+  }
+
+  function componerResumen(d, F) {
+    const R = F.resumen;
+    const partes = [];
+    const cabecera = [d.titulo, d.pid && formatear(R.identificador, { pid: d.pid })]
+      .filter(Boolean).join('. ');
+    if (cabecera) {
+      partes.push(frase(cabecera));
+    }
+    partes.push(d.avance ? frase(d.avance) : R.completar_avance);
+    if (d.origen) {
+      partes.push(frase(d.origen));
+    }
+    const roles = unir(d.credit || []);
+    if (d.autoria === 'unica') {
+      partes.push(frase(roles ? formatear(R.autoria_unica_roles, { roles: roles }) : R.autoria_unica));
+    } else if (d.autoria || roles) {
+      if (roles) {
+        partes.push(frase(d.posicion ?
+          formatear(R.coautoria_posicion, { posicion: inicialMinuscula(d.posicion), roles: roles }) :
+          formatear(R.coautoria, { roles: roles })));
+      } else {
+        partes.push(R.completar_roles);
+      }
+      if (d.autjust) {
+        partes.push(frase(d.autjust));
+      } else if (d.autoria === 'multi') {
+        partes.push(R.completar_multiple);
+      }
+    }
+    if (d.ia) {
+      partes.push(frase(formatear(R.ia, { texto: d.ia })));
+    }
+    const conContenido = d.avance || d.titulo || roles;
+    return conContenido ? partes.join(' ') : '';
+  }
+
+  function fraseCitacion(d, F, formulario) {
+    const I = F.indicios;
+    const consulta = d.fecha ? formatear(I.consulta, { fecha: d.fecha }) : '';
+    if (d.fuente === 'ninguna') {
+      return frase(formatear(I.sin_citas, { consulta: consulta }));
+    }
+    if (!d.fuente || !(d.citas || d.norm || d.pct)) {
+      return '';
+    }
+    const fuente = buscarFuente(formulario, d.fuente);
+    const piezas = [];
+    if (d.citas) {
+      const n = numero(d.citas);
+      const plantilla = n === 1 ? I.citas_singular : I.citas_plural;
+      piezas.push(formatear(plantilla, { n: d.citas }) + (d.sinauto ? I.sin_autocitas : ''));
+    }
+    if (d.pct) {
+      piezas.push(formatear(I.percentil, { texto: inicialMinuscula(d.pct) }));
+    }
+    if (d.norm) {
+      const valor = String(d.norm).trim();
+      const texto = /^[\d.,]+$/.test(valor) && fuente && fuente.normalizada ?
+        formatear(I.normalizada_numero, { indicador: fuente.normalizada, valor: valor }) :
+        valor;
+      piezas.push(formatear(I.normalizada, { texto: texto }));
+    }
+    const nombre = fuente && fuente.corto ? fuente.corto : d.fuente;
+    return frase(formatear(I.citacion, { fuente: nombre, consulta: consulta, piezas: unir(piezas) }));
+  }
+
+  function bloqueAbierta(d, F) {
+    const I = F.indicios;
+    const repositorio = d.repo ?
+      (/^(el|la|los|las) /i.test(d.repo) ? inicialMinuscula(d.repo) : d.repo) : '';
+    const licencia = d.licencia ? formatear(I.licencia, { licencia: d.licencia }) : '';
+    let texto = '';
+    if (d.apertura === 'final' || d.apertura === 'diamante') {
+      texto = frase(I.apertura[d.apertura] + licencia);
+      if (repositorio) {
+        texto += ' ' + frase(formatear(I.ademas_depositada, { repositorio: repositorio }));
+      }
+    } else if (d.apertura || repositorio || d.licencia) {
+      const base = d.apertura ? I.apertura[d.apertura] : I.depositada;
+      const enRepo = repositorio ? formatear(I.en_repositorio, { repositorio: repositorio }) : '';
+      texto = frase(base + enRepo + licencia);
+    }
+    return [texto, frase(d.datos)].filter(Boolean).join(' ');
+  }
+
+  function componerIndicios(d, F, formulario) {
+    const I = F.indicios;
+    const progreso = [
+      frase(d.original),
+      conPrefijo(I.metodo, d.metodo),
+      conPrefijo(I.prioridad, d.prioridad),
+      frase(d.lenguaj)
+    ].filter(Boolean).join(' ');
+    const cientifico = [
+      fraseCitacion(d, F, formulario),
+      frase(d.contexto),
+      conPrefijo(I.uso, d.uso),
+      conPrefijo(I.medio, d.medio),
+      frase(d.otros)
+    ].filter(Boolean).join(' ');
+    const social = frase(d.social);
+    const abierta = bloqueAbierta(d, F);
+    const rotular = function (clave, cuerpo) {
+      if (!cuerpo) {
+        return '';
+      }
+      return (d.rotulos ? I.rotulos[clave] + '\n' : '') + cuerpo;
+    };
+    return [
+      rotular('progreso', progreso),
+      rotular('cientifico', cientifico),
+      rotular('social', social),
+      rotular('abierta', abierta)
+    ].filter(Boolean).join('\n\n');
+  }
+
+  /**
+   * Compone los dos textos.
+   * @param {Object} d Datos del formulario.
+   * @param {Object} F Fragmentos (plantillas/fragmentos.yaml).
+   * @param {Object} formulario Catálogo datos/formulario.json.
+   * @returns {{resumen: string, indicios: string}}
+   */
+  function componer(d, F, formulario) {
+    const datos = Object.assign({ credit: [] }, d);
+    return {
+      resumen: componerResumen(datos, F),
+      indicios: componerIndicios(datos, F, formulario || {})
+    };
+  }
+
+  /** Ordinaria/extraordinaria y preferente según campo y tipología. */
+  function clasificar(d, catalogo) {
+    const campo = (catalogo.campos || []).find(function (c) {
+      return c.id === d.campo;
+    });
+    if (!campo || !d.tipo) {
+      return null;
+    }
+    const ordinaria = catalogo.tipos_ordinarios.indexOf(d.tipo) >= 0 ||
+      campo.tipos_ordinarios_adicionales.indexOf(d.tipo) >= 0;
+    const preferente = campo.cualquier_tipo_preferente ||
+      campo.tipos_preferentes.indexOf(d.tipo) >= 0 ||
+      (campo.extraordinarias_preferentes &&
+        campo.tipos_extraordinarios_admitidos.indexOf(d.tipo) >= 0);
+    return { campo: campo, ordinaria: ordinaria, preferente: preferente };
+  }
+
+  return {
+    componer: componer,
+    clasificar: clasificar,
+    formatear: formatear,
+    frase: frase,
+    inicialMinuscula: inicialMinuscula,
+    conPrefijo: conPrefijo,
+    unir: unir,
+    numero: numero,
+    normalizar: normalizar
+  };
+}));

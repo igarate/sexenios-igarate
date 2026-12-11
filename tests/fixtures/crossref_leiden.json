@@ -1,0 +1,38 @@
+{
+ "_nota": "Respuesta real de api.crossref.org (10/12/2026), campo message recortado.",
+ "type": "journal-article",
+ "DOI": "10.1038/520429a",
+ "title": [
+  "Bibliometrics: The Leiden Manifesto for research metrics"
+ ],
+ "container-title": [
+  "Nature"
+ ],
+ "issued": {
+  "date-parts": [
+   [
+    2015,
+    4,
+    22
+   ]
+  ]
+ },
+ "ISSN": [
+  "0028-0836",
+  "1476-4687"
+ ],
+ "publisher": "Springer Science and Business Media LLC",
+ "author": [
+  {
+   "given": "Diana",
+   "family": "Hicks",
+   "sequence": "first"
+  },
+  {
+   "given": "Paul",
+   "family": "Wouters",
+   "sequence": "additional"
+  }
+ ],
+ "relation": {}
+}

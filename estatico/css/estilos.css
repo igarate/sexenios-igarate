@@ -1,0 +1,115 @@
+/* Identidad visual de la ULPGC: naranja #FFA100, azul #0066A1, gris #545859, Rubik. */
+:root {
+  --naranja: #FFA100;
+  --azul: #0066A1;
+  --azul-oscuro: #004d7a;
+  --gris: #545859;
+  --gris-claro: #f3f4f4;
+  --linea: #d9dbdb;
+  --texto: #1f2224;
+  --error: #b42318;
+  --aviso: #8a5300;
+  --ok: #1e7b34;
+  --radio: 6px;
+  font-family: "Rubik", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; }
+a { color: var(--azul); }
+.contenedor { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+.nota, .ayuda { color: var(--gris); font-size: 0.875rem; }
+.ayuda { margin: 0 0 4px; }
+
+.aviso-prototipo {
+  margin: 0; padding: 6px 20px; text-align: center; font-size: 0.875rem;
+  background: var(--naranja); color: #1f2224; font-weight: 500;
+}
+.cabecera { background: var(--azul); color: #fff; padding: 22px 0 18px; }
+.cabecera h1 { margin: 0; font-size: 1.75rem; font-weight: 600; }
+.subtitulo { margin: 4px 0 0; opacity: 0.9; }
+
+h2 { font-size: 1.3rem; color: var(--azul); margin: 0 0 12px; font-weight: 600; }
+h3 { font-size: 1.05rem; margin: 0 0 8px; font-weight: 600; }
+.banda { padding: 24px 0; border-bottom: 1px solid var(--linea); }
+.barra-modos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.barra-modos h2 { margin: 0; }
+.modos, .ejemplos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ejemplos { margin-top: 12px; }
+
+.chip {
+  font: inherit; font-size: 0.9rem; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--linea); background: #fff; color: var(--texto); cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--azul); border-color: var(--azul); color: #fff; }
+.boton {
+  font: inherit; font-weight: 500; padding: 8px 16px; border-radius: var(--radio);
+  border: 1px solid var(--naranja); background: var(--naranja); color: #1f2224; cursor: pointer;
+}
+.boton:hover { filter: brightness(0.95); }
+.boton:disabled { opacity: 0.6; cursor: default; }
+.boton.secundario { background: #fff; border-color: var(--azul); color: var(--azul); margin-top: 10px; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+.captura { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
+.estado { min-height: 1.5em; margin: 8px 0 0; color: var(--gris); }
+
+.campo { margin-bottom: 12px; }
+.campo label, .campo .etiqueta { display: block; font-weight: 500; margin-bottom: 4px; }
+input[type="text"], textarea, select {
+  width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--linea);
+  border-radius: var(--radio); background: #fff; color: var(--texto);
+}
+textarea { resize: vertical; }
+.importado { background: #fff6e5; border-color: var(--naranja); }
+.casilla { display: inline-flex; gap: 6px; align-items: baseline; margin: 2px 14px 6px 0; font-weight: 400; }
+.casillas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 2px 10px; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tres { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+fieldset { border: 1px solid var(--linea); border-radius: var(--radio); padding: 14px 16px 6px; margin: 0 0 16px; }
+legend { font-weight: 600; color: var(--azul); padding: 0 6px; }
+.clasificacion { font-weight: 500; color: var(--azul-oscuro); margin: 0 0 6px; }
+
+.rejilla-ficha { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; margin-top: 16px; }
+.tarjeta { border: 1px solid var(--linea); border-radius: var(--radio); padding: 14px 16px; background: #fff; }
+details.tarjeta { margin-top: 14px; }
+.tarjeta dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; }
+.tarjeta dt { font-weight: 500; color: var(--gris); }
+.tarjeta dd { margin: 0; }
+.lista { list-style: none; padding: 0; margin: 6px 0 0; max-height: 260px; overflow: auto; }
+.lista li { padding: 6px 0; border-top: 1px solid var(--gris-claro); }
+.lista label { display: flex; gap: 8px; align-items: flex-start; }
+.marca { color: var(--azul); font-weight: 500; }
+.barras { display: flex; align-items: flex-end; gap: 4px; height: 70px; margin-top: 10px; }
+.barras i { flex: 1; background: var(--azul); border-radius: 2px 2px 0 0; min-height: 2px; }
+.barras-eje { display: flex; gap: 4px; font-size: 0.75rem; color: var(--gris); }
+.barras-eje span { flex: 1; text-align: center; }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px; }
+.alerta { background: #fdecea; border-left: 4px solid var(--error); padding: 10px 14px; margin: 14px 0 0; }
+
+.rejilla-generador { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 28px; }
+.pegajoso { position: sticky; top: 12px; }
+.caja-salida { border: 1px solid var(--linea); border-radius: var(--radio); padding: 12px 14px; margin-bottom: 14px; background: var(--gris-claro); }
+.encabezado-salida { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.texto { white-space: pre-wrap; font-family: inherit; font-size: 0.95rem; background: #fff; border: 1px solid var(--linea); border-radius: var(--radio); padding: 10px 12px; margin: 8px 0 10px; max-height: 340px; overflow: auto; }
+.medidor { height: 4px; background: var(--linea); border-radius: 2px; overflow: hidden; }
+.medidor i { display: block; height: 100%; width: 0; background: var(--azul); }
+.medidor.excede i { background: var(--error); }
+.revision { list-style: none; padding: 0; margin: 8px 0 0; }
+.revision li { padding: 6px 0 6px 26px; position: relative; border-top: 1px solid var(--linea); font-size: 0.92rem; }
+.revision li::before { position: absolute; left: 4px; font-weight: 700; }
+.revision li.error::before { content: "✗"; color: var(--error); }
+.revision li.aviso::before { content: "!"; color: var(--aviso); }
+.revision li.info::before { content: "i"; color: var(--azul); }
+.revision li.ok::before { content: "✓"; color: var(--ok); }
+
+.pie { background: var(--gris); color: #fff; padding: 18px 0; margin-top: 24px; font-size: 0.9rem; }
+.pie a { color: #fff; }
+.pie .nota { color: #e6e7e7; }
+
+@media (max-width: 900px) {
+  .rejilla-generador, .captura, .dos, .tres { grid-template-columns: 1fr; }
+  .pegajoso { position: static; }
+}

@@ -1,0 +1,96 @@
+# Reglas del panel «Revisión».
+# gravedad: error (a corregir) | aviso (a revisar) | info | ok
+# La condición de cada regla está en estatico/js/revision.js, con el mismo id.
+# Aquí se redactan los mensajes; las llaves {así} se rellenan al evaluar.
+
+reglas:
+  - id: clasificacion
+    gravedad: info
+    mensaje: "{tipo}: {clase}{preferencia}."
+  - id: sin_clasificar
+    gravedad: aviso
+    mensaje: "Indique campo y tipología para comprobar si la aportación es preferente."
+  - id: retractada
+    gravedad: error
+    mensaje: "La aportación figura como retractada: la CNEAI excluye las aportaciones retractadas."
+  - id: falta_avance
+    gravedad: error
+    mensaje: "Falta el avance que aporta: es lo primero que lee el comité."
+  - id: coautoria_sin_credit
+    gravedad: error
+    mensaje: "Coautoría sin roles CRediT: riesgo de penalización por autoría insuficientemente justificada."
+  - id: credit_declarado
+    gravedad: ok
+    mensaje: "Contribución declarada con la taxonomía CRediT."
+  - id: multiple_sin_justificar
+    gravedad: aviso
+    mensaje: "La autoría múltiple no penaliza si está justificada: explique por qué la requiere el trabajo según el campo y la complejidad de la investigación."
+  - id: sin_fuente
+    gravedad: aviso
+    mensaje: "Elija una fuente única de citación o indique que aún no hay citas."
+  - id: mezcla_fuentes
+    gravedad: error
+    mensaje: "Se mencionan otras bases ({otras}) además de {fuente}: riesgo de redundancia o incoherencia métrica."
+  - id: una_fuente
+    gravedad: ok
+    mensaje: "Métricas de citación de una sola fuente."
+  - id: normalizada_otra_fuente
+    gravedad: aviso
+    mensaje: "La citación normalizada ({indicador}) procede de {esperada}, pero las citas son de {fuente}: no mezcle fuentes en el mismo indicio."
+  - id: fuente_distinta_otras_aportaciones
+    gravedad: aviso
+    mensaje: "En otras aportaciones de este navegador usó {otras} como fuente de citas: conviene emplear la misma en todas."
+  - id: falta_fecha
+    gravedad: error
+    mensaje: "Falta la fecha de consulta: los datos no son verificables."
+  - id: confirmar_autocitas
+    gravedad: aviso
+    mensaje: "Confirme que el recuento excluye las autocitas de la persona solicitante."
+  - id: cita_sin_contexto
+    gravedad: aviso
+    mensaje: "Citas sin contexto: añada percentil, citación normalizada o quién cita y para qué."
+  - id: indice_h
+    gravedad: error
+    mensaje: "El índice h es un indicador de autor: no procede para defender una aportación."
+  - id: metrica_revista_sola
+    gravedad: aviso
+    mensaje: "El impacto de la revista solo es complementario: acompáñelo de evidencias de la propia aportación."
+  - id: comparaciones
+    gravedad: error
+    mensaje: "Evite comparaciones con colegas o listas de elaboración propia."
+  - id: uso_sin_contexto
+    gravedad: aviso
+    mensaje: "El uso necesita contexto: países, ciudades o instituciones desde donde se consulta."
+  - id: sin_impacto_social
+    gravedad: aviso
+    mensaje: "Sin indicios de impacto social: el bloque 3 también puntúa."
+  - id: falta_deposito
+    gravedad: error
+    mensaje: "Falta el depósito con identificador persistente: es requisito de la convocatoria."
+  - id: deposito_sin_apertura
+    gravedad: aviso
+    mensaje: "Depósito válido, pero el mero depósito no puntúa en ciencia abierta: destaque datos, preprint o licencia si los hay."
+  - id: apertura_declarada
+    gravedad: ok
+    mensaje: "Grado de apertura declarado."
+  - id: falta_pid
+    gravedad: aviso
+    mensaje: "Añada el identificador persistente (DOI, Handle, ARK o SWHID)."
+  - id: reciente_normalizada
+    gravedad: aviso
+    mensaje: "Aportación de {anio}: la citación normalizada y los percentiles aún fluctúan. Adviértalo o apóyese en uso, lectores y citas en contexto."
+  - id: reciente_sin_uso
+    gravedad: info
+    mensaje: "Aportación de {anio}: acredite la recepción temprana con indicadores de uso, lectores o menciones."
+  - id: openalex_conservador
+    gravedad: info
+    mensaje: "OpenAlex suele dar recuentos más conservadores que Web of Science y Scopus: apoye la cifra en el percentil y en quién cita."
+  - id: google_sin_depurar
+    gravedad: aviso
+    mensaje: "Google Académico no depura: excluya duplicados y citas de documentos no académicos antes de dar la cifra."
+  - id: supera_limite
+    gravedad: error
+    mensaje: "Un campo supera {limite} caracteres: recorte antes de pegarlo en la aplicación."
+  - id: quedan_completar
+    gravedad: aviso
+    mensaje: "Quedan marcas [Completar] en el texto."

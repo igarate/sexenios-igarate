@@ -1,0 +1,58 @@
+# Pruebas en cada cambio y publicación en GitHub Pages desde main.
+#
+# El trabajo «construir» es independiente del destino: genera sitio/ y lo
+# deja como artefacto. Para pasar a un servidor de la ULPGC, sustituya solo
+# el trabajo «desplegar» (por ejemplo, por una copia por SFTP o rsync).
+
+name: Pruebas y publicación
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Instalar dependencias
+        run: pip install -r requirements-dev.txt
+      - name: Pruebas
+        run: pytest -q
+      - name: Generar el sitio
+        run: PYTHONPATH=src python -m sexenios.construir
+      - name: Guardar el sitio para publicarlo
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: sitio
+
+  desplegar:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: construir
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: despliegue
+        uses: actions/deploy-pages@v4

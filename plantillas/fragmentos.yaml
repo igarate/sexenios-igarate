@@ -1,0 +1,67 @@
+# Fragmentos fijos con los que se compone el texto.
+# Las llaves {así} se sustituyen por los datos del formulario.
+# Cambie aquí la redacción: el código no contiene frases.
+
+resumen:
+  identificador: "Identificador: {pid}"
+  completar_avance: "[Completar: avance que aporta y debate científico al que contribuye.]"
+  autoria_unica_roles: "Soy autora o autor único y asumí los roles CRediT de {roles}"
+  autoria_unica: "Soy autora o autor único y asumí la totalidad del trabajo"
+  coautoria_posicion: "Como {posicion}, asumí los roles CRediT de {roles}"
+  coautoria: "Mi contribución comprende los roles CRediT de {roles}"
+  completar_roles: "[Completar: roles CRediT asumidos en la coautoría.]"
+  completar_multiple: "[Completar: justifique la autoría múltiple según las prácticas del campo y el tipo y la complejidad de la investigación.]"
+  ia: "Declaración de uso de IA generativa: {texto}"
+
+indicios:
+  rotulos:
+    progreso: "1. Contribución al progreso del conocimiento"
+    cientifico: "2. Impacto científico"
+    social: "3. Impacto social"
+    abierta: "4. Contribución a la ciencia abierta"
+  metodo: "Aportación metodológica: {texto}"
+  prioridad: "Prioridad temática: {texto}"
+  uso: "Uso: {texto}"
+  medio: "Complementariamente, {texto}"
+  citacion: "Según {fuente}{consulta}, la aportación {piezas}"
+  consulta: " (consulta {fecha})"
+  citas_singular: "registra {n} cita"
+  citas_plural: "registra {n} citas"
+  sin_autocitas: " excluidas las autocitas"
+  percentil: "se sitúa en el {texto}"
+  normalizada: "alcanza un {texto}"
+  normalizada_numero: "{indicador} de {valor}"
+  sin_citas: "Por su reciente publicación{consulta}, su recepción se acredita mediante el uso y la adopción"
+  apertura:
+    final: "La versión final puede leerse íntegramente en abierto"
+    diamante: "La aportación se publicó en un medio de acceso abierto diamante"
+    aam: "La versión aceptada puede leerse íntegramente en abierto"
+    preprint: "El preprint puede leerse en abierto"
+    embargo: "La aportación está depositada bajo embargo editorial"
+    metadatos: "Los metadatos de la aportación están depositados"
+  depositada: "La aportación está depositada"
+  en_repositorio: " en {repositorio}"
+  licencia: ", bajo licencia {licencia}"
+  ademas_depositada: "Además, está depositada en {repositorio}"
+
+importacion:
+  titulo_referencia: "{titulo}. {medio}, {anio}"
+  financiacion: "Financiación: {financiadores}."
+  ods: "Se vincula con {ods}."
+  posicion: "firmante {orden}.º de {total}"
+  correspondencia: ", con autoría de correspondencia"
+  colaboracion: "Colaboración internacional entre equipos de {paises}."
+  fwci: "FWCI (OpenAlex) de {valor}"
+  percentil: "percentil {valor} de su campo y año ({cuartil})"
+  quien_cita: "Las citas proceden de trabajos de {paises}{disciplinas}."
+  quien_cita_paises_muchos: "equipos de {total} países, entre ellos {paises}"
+  quien_cita_disciplinas: ", y de disciplinas como {disciplinas}"
+  completar_quien_cita: "[Completar: lea las citas clave y describa cómo usan su trabajo.]"
+  doaj: "La revista está incluida en DOAJ."
+  repositorio: "{repositorio} ({detalle})"
+
+cuartiles:
+  Q1: "primer cuartil"
+  Q2: "segundo cuartil"
+  Q3: "tercer cuartil"
+  Q4: "cuarto cuartil"

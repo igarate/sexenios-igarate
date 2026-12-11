@@ -1,0 +1,359 @@
+{
+  "_fuente": "Adaptado de Delgado-Vázquez, Á. M. (2026–). Bibliometría narrativa para sexenios de investigación (CC BY 4.0), https://github.com/adelvaz/bibliometria-narrativa, a partir de la Resolución de la CNEAI de 4 de diciembre de 2026. Verifíquese siempre con la convocatoria vigente.",
+  "convocatoria": 2026,
+  "tipos_ordinarios": [
+    "articulo",
+    "libro",
+    "capitulo",
+    "patente"
+  ],
+  "tipologias": [
+    {
+      "id": "articulo",
+      "nombre": "Artículo científico"
+    },
+    {
+      "id": "libro",
+      "nombre": "Libro"
+    },
+    {
+      "id": "capitulo",
+      "nombre": "Capítulo de libro"
+    },
+    {
+      "id": "patente",
+      "nombre": "Patente"
+    },
+    {
+      "id": "congreso",
+      "nombre": "Aportación a congreso"
+    },
+    {
+      "id": "dataset",
+      "nombre": "Conjunto de datos"
+    },
+    {
+      "id": "software",
+      "nombre": "Software o código"
+    },
+    {
+      "id": "desarrollo",
+      "nombre": "Desarrollo tecnológico"
+    },
+    {
+      "id": "informe",
+      "nombre": "Informe o trabajo técnico"
+    },
+    {
+      "id": "proyecto",
+      "nombre": "Proyecto arquitectónico, urbanístico o de ingeniería"
+    },
+    {
+      "id": "exposicion",
+      "nombre": "Exposición o comisariado"
+    },
+    {
+      "id": "creacion",
+      "nombre": "Creación artística o interpretación"
+    },
+    {
+      "id": "audiovisual",
+      "nombre": "Obra audiovisual"
+    },
+    {
+      "id": "edicion",
+      "nombre": "Edición crítica o filológica"
+    },
+    {
+      "id": "traduccion",
+      "nombre": "Traducción especializada"
+    }
+  ],
+  "campos": [
+    {
+      "id": "0",
+      "nombre": "Campo 0. Interdisciplinar y multidisciplinar",
+      "tipos_preferentes": [
+        "articulo",
+        "libro",
+        "capitulo",
+        "patente"
+      ],
+      "tipos_extraordinarios_admitidos": [
+        "congreso",
+        "dataset",
+        "software",
+        "desarrollo",
+        "informe",
+        "proyecto",
+        "exposicion",
+        "creacion",
+        "audiovisual",
+        "edicion",
+        "traduccion"
+      ],
+      "texto_preferentes": "Todos los tipos valorados en cualquiera de los once campos",
+      "texto_extraordinarias": "Todos los tipos valorados en los campos; al menos dos aportaciones en dos campos distintos",
+      "maximo_extraordinarias": "2",
+      "cualquier_tipo_preferente": true,
+      "extraordinarias_preferentes": false,
+      "tipos_ordinarios_adicionales": []
+    },
+    {
+      "id": "1",
+      "nombre": "Campo 1. Matemáticas y Física",
+      "tipos_preferentes": [
+        "articulo",
+        "patente"
+      ],
+      "tipos_extraordinarios_admitidos": [],
+      "texto_preferentes": "Artículos y patentes",
+      "texto_extraordinarias": "—",
+      "maximo_extraordinarias": "2",
+      "cualquier_tipo_preferente": false,
+      "extraordinarias_preferentes": false,
+      "tipos_ordinarios_adicionales": []
+    },
+    {
+      "id": "2",
+      "nombre": "Campo 2. Química",
+      "tipos_preferentes": [
+        "articulo",
+        "libro",
+        "capitulo",
+        "patente"
+      ],
+      "tipos_extraordinarios_admitidos": [],
+      "texto_preferentes": "Artículos, libros, capítulos y patentes",
+      "texto_extraordinarias": "—",
+      "maximo_extraordinarias": "2",
+      "cualquier_tipo_preferente": false,
+      "extraordinarias_preferentes": false,
+      "tipos_ordinarios_adicionales": []
+    },
+    {
+      "id": "3",
+      "nombre": "Campo 3. Biología Celular y Molecular y Ciencias Biomédicas Básicas",
+      "tipos_preferentes": [
+        "articulo",
+        "libro",
+        "capitulo",
+        "patente"
+      ],
+      "tipos_extraordinarios_admitidos": [],
+      "texto_preferentes": "Artículos, libros, capítulos y patentes",
+      "texto_extraordinarias": "—",
+      "maximo_extraordinarias": "2",
+      "cualquier_tipo_preferente": false,
+      "extraordinarias_preferentes": false,
+      "tipos_ordinarios_adicionales": []
+    },
+    {
+      "id": "4",
+      "nombre": "Campo 4. Medicina y Especialidades Sanitarias",
+      "tipos_preferentes": [
+        "articulo",
+        "libro",
+        "capitulo",
+        "patente"
+      ],
+      "tipos_extraordinarios_admitidos": [],
+      "texto_preferentes": "Artículos, libros, capítulos y patentes",
+      "texto_extraordinarias": "Una puede ser caso clínico, short communication o revisión (las revisiones con metaanálisis cuentan como artículo)",
+      "maximo_extraordinarias": "2",
+      "cualquier_tipo_preferente": false,
+      "extraordinarias_preferentes": false,
+      "tipos_ordinarios_adicionales": []
+    },
+    {
+      "id": "5",
+      "nombre": "Campo 5. Ciencias de la Naturaleza",
+      "tipos_preferentes": [
+        "articulo",
+        "patente"
+      ],
+      "tipos_extraordinarios_admitidos": [],
+      "texto_preferentes": "Artículos y patentes; excepcionalmente libros, capítulos y series cartográficas",
+      "texto_extraordinarias": "Congresos, notas o cartas solo con relevancia excepcional justificada",
+      "maximo_extraordinarias": "2",
+      "cualquier_tipo_preferente": false,
+      "extraordinarias_preferentes": false,
+      "tipos_ordinarios_adicionales": []
+    },
+    {
+      "id": "6.1",
+      "nombre": "Subcampo 6.1. Tecnologías mecánicas y de la Producción",
+      "tipos_preferentes": [
+        "patente",
+        "articulo",
+        "libro",
+        "capitulo"
+      ],
+      "tipos_extraordinarios_admitidos": [
+        "desarrollo"
+      ],
+      "texto_preferentes": "Patentes, artículos, libros y capítulos",
+      "texto_extraordinarias": "Desarrollos tecnológicos",
+      "maximo_extraordinarias": "3",
+      "cualquier_tipo_preferente": false,
+      "extraordinarias_preferentes": true,
+      "tipos_ordinarios_adicionales": []
+    },
+    {
+      "id": "6.2",
+      "nombre": "Subcampo 6.2. Ingenierías de la Comunicación, Computación y Electrónica",
+      "tipos_preferentes": [
+        "articulo",
+        "patente"
+      ],
+      "tipos_extraordinarios_admitidos": [
+        "congreso",
+        "dataset",
+        "desarrollo"
+      ],
+      "texto_preferentes": "Artículos y patentes",
+      "texto_extraordinarias": "Congresos en medios acreditados, conjuntos de datos, desarrollos tecnológicos. No son evaluables, salvo justificación excepcional, los workshops satélite, pósteres, demostraciones, resúmenes extendidos, companion proceedings ni conferencias invitadas sin artículo completo",
+      "maximo_extraordinarias": "3; hasta 5 si las adicionales son artículos completos en congresos de las primeras posiciones de listas de reconocido prestigio (novedad de 2026)",
+      "cualquier_tipo_preferente": false,
+      "extraordinarias_preferentes": true,
+      "tipos_ordinarios_adicionales": []
+    },
+    {
+      "id": "6.3",
+      "nombre": "Subcampo 6.3. Arquitectura, Ingeniería Civil, Construcción y Urbanismo",
+      "tipos_preferentes": [
+        "patente",
+        "articulo",
+        "libro",
+        "capitulo"
+      ],
+      "tipos_extraordinarios_admitidos": [
+        "congreso",
+        "proyecto",
+        "desarrollo",
+        "exposicion",
+        "creacion"
+      ],
+      "texto_preferentes": "Patentes, artículos, libros y capítulos",
+      "texto_extraordinarias": "Congresos acreditados, proyectos arquitectónicos, urbanísticos, patrimoniales o de ingeniería, desarrollos, exposiciones y comisariado, creaciones",
+      "maximo_extraordinarias": "4",
+      "cualquier_tipo_preferente": false,
+      "extraordinarias_preferentes": true,
+      "tipos_ordinarios_adicionales": []
+    },
+    {
+      "id": "7.1",
+      "nombre": "Subcampo 7.1. Ciencias Sociales y Estudios de Género",
+      "tipos_preferentes": [
+        "articulo",
+        "libro",
+        "capitulo"
+      ],
+      "tipos_extraordinarios_admitidos": [
+        "audiovisual"
+      ],
+      "texto_preferentes": "Artículos, libros y capítulos",
+      "texto_extraordinarias": "Obras audiovisuales en Antropología y Comunicación",
+      "maximo_extraordinarias": "2",
+      "cualquier_tipo_preferente": false,
+      "extraordinarias_preferentes": false,
+      "tipos_ordinarios_adicionales": []
+    },
+    {
+      "id": "7.2",
+      "nombre": "Subcampo 7.2. Ciencias del Comportamiento y de la Educación",
+      "tipos_preferentes": [
+        "articulo",
+        "libro",
+        "capitulo"
+      ],
+      "tipos_extraordinarios_admitidos": [
+        "audiovisual"
+      ],
+      "texto_preferentes": "Artículos, libros y capítulos",
+      "texto_extraordinarias": "Obras audiovisuales en Ciencias de la Educación",
+      "maximo_extraordinarias": "2",
+      "cualquier_tipo_preferente": false,
+      "extraordinarias_preferentes": false,
+      "tipos_ordinarios_adicionales": []
+    },
+    {
+      "id": "8",
+      "nombre": "Campo 8. Ciencias Económicas y Empresariales",
+      "tipos_preferentes": [
+        "articulo",
+        "libro",
+        "capitulo",
+        "patente"
+      ],
+      "tipos_extraordinarios_admitidos": [],
+      "texto_preferentes": "Artículos, libros, capítulos y patentes",
+      "texto_extraordinarias": "Reseñas o notas solo con relevancia excepcional justificada",
+      "maximo_extraordinarias": "2",
+      "cualquier_tipo_preferente": false,
+      "extraordinarias_preferentes": false,
+      "tipos_ordinarios_adicionales": []
+    },
+    {
+      "id": "9",
+      "nombre": "Campo 9. Derecho",
+      "tipos_preferentes": [
+        "libro",
+        "capitulo",
+        "articulo"
+      ],
+      "tipos_extraordinarios_admitidos": [],
+      "texto_preferentes": "Libros, capítulos y artículos",
+      "texto_extraordinarias": "—",
+      "maximo_extraordinarias": "1",
+      "cualquier_tipo_preferente": false,
+      "extraordinarias_preferentes": false,
+      "tipos_ordinarios_adicionales": []
+    },
+    {
+      "id": "10",
+      "nombre": "Campo 10. Historia y Artes",
+      "tipos_preferentes": [
+        "articulo",
+        "libro",
+        "capitulo"
+      ],
+      "tipos_extraordinarios_admitidos": [
+        "congreso",
+        "exposicion",
+        "creacion",
+        "proyecto",
+        "edicion"
+      ],
+      "texto_preferentes": "Artículos, libros y capítulos",
+      "texto_extraordinarias": "En Artes: congresos acreditados, comisariado, obra premiada, conservación o restauración, proyectos artísticos, creación e interpretación, ediciones críticas",
+      "maximo_extraordinarias": "2 en Historia; hasta 5 en Artes",
+      "cualquier_tipo_preferente": false,
+      "extraordinarias_preferentes": false,
+      "tipos_ordinarios_adicionales": []
+    },
+    {
+      "id": "11",
+      "nombre": "Campo 11. Filosofía, Filología y Lingüística",
+      "tipos_preferentes": [
+        "libro",
+        "articulo",
+        "edicion",
+        "capitulo",
+        "exposicion",
+        "traduccion"
+      ],
+      "tipos_extraordinarios_admitidos": [],
+      "texto_preferentes": "Libros, artículos, ediciones críticas y filológicas, capítulos, comisariado, traducciones especializadas",
+      "texto_extraordinarias": "—",
+      "maximo_extraordinarias": "2",
+      "cualquier_tipo_preferente": false,
+      "extraordinarias_preferentes": false,
+      "tipos_ordinarios_adicionales": [
+        "edicion",
+        "traduccion",
+        "exposicion"
+      ]
+    }
+  ]
+}

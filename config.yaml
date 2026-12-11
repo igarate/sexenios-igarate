@@ -1,0 +1,31 @@
+# Configuración del prototipo. Al pasar a un servidor institucional,
+# normalmente basta con cambiar este archivo.
+
+sitio:
+  titulo: "Bibliometría narrativa para sexenios"
+  aviso: "Prototipo en pruebas. No es un servicio de la Biblioteca Universitaria de la ULPGC ni una fuente oficial."
+  version: "0.1.0"
+  # false añade <meta name="robots" content="noindex"> a todas las páginas.
+  indexable: false
+  # URL del formulario breve de comentarios (vacío: no se muestra el enlace).
+  formulario_comentarios: ""
+  contacto: ""
+
+convocatoria:
+  anio: 2026
+  limite_caracteres: 4000
+
+fuentes:
+  # Correo de contacto que se envía a Crossref (mailto). Opcional.
+  # No ponga aquí claves de API: el sitio es público y quedarían a la vista.
+  correo_crossref: ""
+
+repositorio_institucional:
+  nombre: "accedaCRIS"
+  prefijo_handle: "10553"
+  # Texto que identifica el repositorio en los nombres de fuente de OpenAlex.
+  patron_nombre: "acceda"
+
+atribucion:
+  texto: "Inspirado en «Bibliometría narrativa para sexenios de investigación», de Ángel M. Delgado-Vázquez (CC BY 4.0)."
+  url: "https://github.com/adelvaz/bibliometria-narrativa"

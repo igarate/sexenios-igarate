@@ -1,0 +1,113 @@
+{
+ "_nota": "Muestra real de trabajos que citan W2068452509 (OpenAlex, 10/12/2026), recortada.",
+ "meta": {
+  "count": 3929
+ },
+ "results": [
+  {
+   "authorships": [
+    {
+     "countries": [
+      "DK"
+     ]
+    },
+    {
+     "countries": [
+      "DK"
+     ]
+    }
+   ],
+   "primary_topic": {
+    "field": {
+     "display_name": "Social Sciences"
+    }
+   },
+   "primary_location": {
+    "source": {
+     "display_name": "Scientometrics"
+    }
+   }
+  },
+  {
+   "authorships": [
+    {
+     "countries": [
+      "LT"
+     ]
+    }
+   ],
+   "primary_topic": {
+    "field": {
+     "display_name": "Social Sciences"
+    }
+   },
+   "primary_location": {
+    "source": {
+     "display_name": "Publications"
+    }
+   }
+  },
+  {
+   "authorships": [
+    {
+     "countries": [
+      "US"
+     ]
+    }
+   ],
+   "primary_topic": {
+    "field": {
+     "display_name": "Social Sciences"
+    }
+   },
+   "primary_location": {
+    "source": {
+     "display_name": "Journal of Data and Information Science"
+    }
+   }
+  },
+  {
+   "authorships": [
+    {
+     "countries": [
+      "ES"
+     ]
+    },
+    {
+     "countries": [
+      "NL"
+     ]
+    }
+   ],
+   "primary_topic": {
+    "field": {
+     "display_name": "Computer Science"
+    }
+   },
+   "primary_location": {
+    "source": {
+     "display_name": "Scientometrics"
+    }
+   }
+  },
+  {
+   "authorships": [
+    {
+     "countries": [
+      "BR"
+     ]
+    }
+   ],
+   "primary_topic": {
+    "field": {
+     "display_name": "Medicine"
+    }
+   },
+   "primary_location": {
+    "source": {
+     "display_name": "PLOS ONE"
+    }
+   }
+  }
+ ]
+}

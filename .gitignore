@@ -1,0 +1,16 @@
+# Sitio generado: lo construye GitHub Actions
+sitio/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

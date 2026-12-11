@@ -1,0 +1,111 @@
+{
+ "id": "https://openalex.org/W2102038080",
+ "doi": "https://doi.org/10.1186/1476-069x-11-28",
+ "title": "Complex organochlorine pesticide mixtures as determinant factor for breast cancer risk: a population-based case–control study in the Canary Islands (Spain)",
+ "publication_year": 2012,
+ "type": "article",
+ "open_access": {
+  "is_oa": true,
+  "oa_status": "gold"
+ },
+ "primary_location": {
+  "license": "cc-by",
+  "source": {
+   "id": "https://openalex.org/S1",
+   "display_name": "Environmental Health",
+   "type": "journal",
+   "issn_l": "1476-069X",
+   "issn": [
+    "1476-069X"
+   ],
+   "is_in_doaj": true
+  },
+  "version": "publishedVersion"
+ },
+ "best_oa_location": {
+  "license": "cc-by"
+ },
+ "locations": [
+  {
+   "id": "pmh:oai:pubmedcentral.nih.gov:3403884",
+   "is_oa": true,
+   "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3403884/",
+   "pdf_url": null,
+   "source": {
+    "id": "https://openalex.org/S2",
+    "display_name": "PubMed Central",
+    "type": "repository",
+    "issn_l": null,
+    "issn": null,
+    "is_in_doaj": false
+   },
+   "license": "cc-by",
+   "version": "publishedVersion"
+  },
+  {
+   "id": "pmid:22534004",
+   "is_oa": false,
+   "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/22534004",
+   "pdf_url": null,
+   "source": {
+    "id": "https://openalex.org/S4306525036",
+    "display_name": "PubMed",
+    "type": "repository",
+    "issn_l": null,
+    "issn": null,
+    "is_in_doaj": false
+   },
+   "license": null,
+   "version": "publishedVersion"
+  },
+  {
+   "id": "pmh:oai:accedacris.ulpgc.es:10553/7886",
+   "is_oa": false,
+   "landing_page_url": "http://doi.org/10.1186/1476-069X-11-28",
+   "pdf_url": null,
+   "source": {
+    "id": "https://openalex.org/S0000000001",
+    "display_name": "Acceda (Universidad de Las Palmas de Gran Canaria)",
+    "type": "repository",
+    "issn_l": null,
+    "issn": null,
+    "is_in_doaj": false
+   },
+   "license": null,
+   "version": "acceptedVersion"
+  },
+  {
+   "id": "pmh:oai:acceda.ulpgc.es:10553/18028",
+   "is_oa": false,
+   "landing_page_url": "http://hdl.handle.net/10553/18028",
+   "pdf_url": null,
+   "source": {
+    "id": "https://openalex.org/S0000000001",
+    "display_name": "Acceda (Universidad de Las Palmas de Gran Canaria)",
+    "type": "repository",
+    "issn_l": null,
+    "issn": null,
+    "is_in_doaj": false
+   },
+   "license": null,
+   "version": "submittedVersion"
+  },
+  {
+   "id": "pmh:oai:acceda.ulpgc.es:10553/7886",
+   "is_oa": false,
+   "landing_page_url": "http://hdl.handle.net/10553/7886",
+   "pdf_url": null,
+   "source": {
+    "id": "https://openalex.org/S4377196943",
+    "display_name": "accedaCRIS  (University of Las Palmas de Gran Canaria)",
+    "type": "repository",
+    "issn_l": null,
+    "issn": null,
+    "is_in_doaj": false
+   },
+   "license": null,
+   "version": "submittedVersion"
+  }
+ ],
+ "_nota": "Respuesta real de api.openalex.org (10/12/2026), recortada: ubicaciones en accedaCRIS."
+}

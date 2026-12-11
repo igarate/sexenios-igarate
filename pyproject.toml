@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sexenios"
+version = "0.1.0"
+description = "Prototipo de generador de bibliometría narrativa para sexenios (ULPGC)"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Iñaki Gárate Alarcón" }]
+dependencies = [
+    "jinja2>=3.1",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
