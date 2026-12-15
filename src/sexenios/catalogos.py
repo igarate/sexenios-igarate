@@ -19,6 +19,7 @@ import yaml
 
 RAIZ = Path(__file__).resolve().parents[2]
 GRAVEDADES = {"error", "aviso", "info", "ok"}
+TIPOS_MANUALES = {"citas", "percentil_menor", "percentil_mayor", "normalizada", "fecha"}
 CAMPOS_FORMULARIO = {
     "titulo", "pid", "anio", "lengua", "campo", "tipo", "avance", "origen",
     "autoria", "posicion", "autjust", "ia", "original", "metodo", "prioridad",
@@ -93,6 +94,52 @@ def validar_formulario(formulario: dict[str, Any]) -> None:
                 f"Fuente incompleta: {fuente}")
     _exigir(len(formulario["ods"]) == 17, "Deben figurar los 17 ODS.")
     validar_altmetricas(formulario["altmetricas"])
+    validar_metricas_manuales(formulario)
+
+
+def campos_manuales(formulario: dict[str, Any]) -> list[str]:
+    """Devuelve los ids de los campos de métricas consultadas a mano."""
+    fuentes = formulario.get("metricas_manuales", {}).get("fuentes", [])
+    return [campo["id"] for fuente in fuentes for campo in fuente["campos"]]
+
+
+def validar_metricas_manuales(formulario: dict[str, Any]) -> None:
+    """Comprueba las fuentes de métricas consultadas a mano.
+
+    Cada fuente necesita nombre, nombre corto para la frase y exactamente
+    un campo de fecha. Los ids de los campos no pueden repetirse ni
+    coincidir con los del formulario general, y las fuentes únicas que
+    remiten a una fuente manual («manual») deben existir.
+    """
+    fuentes = formulario["metricas_manuales"]["fuentes"]
+    ids_fuentes = [f["id"] for f in fuentes]
+    _exigir(len(ids_fuentes) == len(set(ids_fuentes)),
+            "Hay fuentes de métricas manuales repetidas.")
+    ids_campos = campos_manuales(formulario)
+    _exigir(len(ids_campos) == len(set(ids_campos)),
+            "Hay campos de métricas manuales repetidos.")
+    _exigir(not set(ids_campos) & CAMPOS_FORMULARIO,
+            "Un campo de métricas manuales repite un id del formulario.")
+    for campo_id in ids_campos:
+        _exigir(bool(re.fullmatch(r"[a-z]+(_[a-z]+)*", campo_id)),
+                f"Métrica manual {campo_id}: use un id en snake_case.")
+    for fuente in fuentes:
+        _exigir(bool(fuente.get("nombre") and fuente.get("corto")),
+                f"Fuente manual {fuente['id']}: falta nombre o corto.")
+        tipos = [c["tipo"] for c in fuente["campos"]]
+        desconocidos = set(tipos) - TIPOS_MANUALES
+        _exigir(not desconocidos,
+                f"Fuente manual {fuente['id']}: tipos desconocidos {sorted(desconocidos)}.")
+        _exigir(tipos.count("fecha") == 1,
+                f"Fuente manual {fuente['id']}: debe tener un solo campo de fecha.")
+        for campo in fuente["campos"]:
+            _exigir(bool(campo.get("etiqueta", "").strip()),
+                    f"Métrica manual {campo['id']}: falta la etiqueta.")
+            _exigir(campo["tipo"] != "normalizada" or bool(campo.get("indicador")),
+                    f"Métrica manual {campo['id']}: falta el indicador.")
+    enlazadas = {f["manual"] for f in formulario["fuentes_citacion"] if "manual" in f}
+    _exigir(enlazadas <= set(ids_fuentes),
+            "fuentes_citacion remite a fuentes manuales que no existen.")
 
 
 def validar_altmetricas(altmetricas: dict[str, Any]) -> None:
@@ -116,13 +163,15 @@ def validar_altmetricas(altmetricas: dict[str, Any]) -> None:
 
 
 def validar_casos(casos: list[dict[str, Any]],
-                  catalogo: dict[str, Any]) -> None:
+                  catalogo: dict[str, Any],
+                  formulario: dict[str, Any] | None = None) -> None:
     """Comprueba que los ejemplos usan campos y valores existentes."""
+    manuales = campos_manuales(formulario or {})
     campos = {c["id"] for c in catalogo["campos"]}
     tipos = {t["id"] for t in catalogo["tipologias"]}
     for caso in casos:
         datos = caso["datos"]
-        sobrantes = set(datos) - CAMPOS_FORMULARIO
+        sobrantes = set(datos) - CAMPOS_FORMULARIO - set(manuales)
         _exigir(not sobrantes,
                 f"Caso {caso['id']}: campos desconocidos {sorted(sobrantes)}")
         _exigir(datos.get("campo") in campos,
@@ -185,6 +234,22 @@ def validar_fragmentos(fragmentos: dict[str, Any],
         for variante in variantes if isinstance(variantes, list) else [variantes]:
             _exigir("{texto}" in variante,
                     f"El fragmento «{clave}» debe contener {{texto}} en todas sus variantes.")
+    manuales = fragmentos["indicios"].get("manuales")
+    _exigir(isinstance(manuales, dict),
+            "Falta el bloque de fragmentos indicios.manuales.")
+    for clave in ("percentil_menor", "percentil_mayor", "normalizada_y", "indicadores"):
+        _exigir(clave in manuales, f"Falta el fragmento indicios.manuales.{clave}.")
+    for clave in ("percentil_menor", "percentil_mayor"):
+        _exigir("{valor}" in str(manuales[clave]),
+                f"El fragmento indicios.manuales.{clave} debe contener {{valor}}.")
+    indicadores = {
+        campo["indicador"]
+        for fuente in formulario.get("metricas_manuales", {}).get("fuentes", [])
+        for campo in fuente["campos"] if campo["tipo"] == "normalizada"
+    }
+    faltan = indicadores - set(manuales["indicadores"])
+    _exigir(not faltan,
+            f"Faltan en indicios.manuales.indicadores: {sorted(faltan)}.")
     for clave in ("altmetricas_social", "altmetricas_uso", "completar_altmetricas"):
         _exigir(clave in fragmentos["importacion"],
                 f"Falta el fragmento importacion.{clave}.")
@@ -211,7 +276,7 @@ def cargar(raiz: Path = RAIZ) -> Proyecto:
     reglas = leer_yaml(raiz / "reglas" / "revision.yaml")["reglas"]
     validar_catalogo(catalogo)
     validar_formulario(formulario)
-    validar_casos(casos, catalogo)
+    validar_casos(casos, catalogo, formulario)
     validar_fragmentos(fragmentos, formulario)
     validar_reglas(reglas)
     return Proyecto(config, catalogo, formulario, casos, fragmentos, reglas)

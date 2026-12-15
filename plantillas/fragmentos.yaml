@@ -110,6 +110,21 @@ indicios:
     - "muestra un {texto}"
     - "logra un {texto}"
   normalizada_numero: "{indicador} de {valor}"
+  # Métricas consultadas a mano (Web of Science/InCites, Scopus, Dialnet).
+  # Cada fuente forma su propia frase con «citacion», «citas_*», «percentil»
+  # y «normalizada». Para no repetir fórmulas, la segunda frase del bloque
+  # usa la variante siguiente, la tercera la otra, etc.
+  manuales:
+    # InCites: el percentil es inverso (1 = el 1 % más citado).
+    percentil_menor: "grupo del {valor} % de trabajos más citados de su categoría, año y tipo documental (percentil {valor} de InCites)"
+    # Scopus: el percentil es directo (99 = el 1 % más citado).
+    percentil_mayor: "percentil {valor} de su área temática, año y tipo documental"
+    # Dos indicadores normalizados en la misma frase («un CNCI de 2,31 y un JNCI de 1,47»).
+    normalizada_y: "{primero} y un {segundo}"
+    indicadores:
+      cnci: "CNCI (impacto normalizado por categoría)"
+      jnci: "JNCI (impacto normalizado por revista)"
+      fwci: "FWCI"
   sin_citas:
     - "Por su reciente publicación{consulta}, su recepción se acredita mediante el uso y la adopción"
     - "Dada su reciente publicación{consulta}, la recepción de la aportación se acredita mediante indicadores de uso y adopción"

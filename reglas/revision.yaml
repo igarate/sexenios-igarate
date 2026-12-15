@@ -27,7 +27,7 @@ reglas:
     mensaje: "La autoría múltiple no penaliza si está justificada: explique por qué la requiere el trabajo según el campo y la complejidad de la investigación."
   - id: sin_fuente
     gravedad: aviso
-    mensaje: "Elija una fuente única de citación o indique que aún no hay citas."
+    mensaje: "Elija una fuente única de citación, rellene las métricas consultadas a mano o indique que aún no hay citas."
   - id: mezcla_fuentes
     gravedad: error
     mensaje: "Se mencionan otras bases ({otras}) además de {fuente}: riesgo de redundancia o incoherencia métrica."
@@ -43,6 +43,15 @@ reglas:
   - id: falta_fecha
     gravedad: error
     mensaje: "Falta la fecha de consulta: los datos no son verificables."
+  - id: falta_fecha_manual
+    gravedad: error
+    mensaje: "Falta la fecha de consulta de {fuente}: los datos no son verificables."
+  - id: fuente_duplicada
+    gravedad: aviso
+    mensaje: "{fuente} figura dos veces (como fuente única y en las métricas consultadas a mano): deje una sola para no repetir cifras."
+  - id: varias_fuentes
+    gravedad: info
+    mensaje: "Métricas de {fuentes}: cada fuente va en su propia frase y con su fecha. No sume ni compare las cifras de fuentes distintas."
   - id: confirmar_autocitas
     gravedad: aviso
     mensaje: "Confirme que el recuento excluye las autocitas de la persona solicitante."

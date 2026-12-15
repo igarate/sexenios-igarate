@@ -50,12 +50,14 @@
     {
       "id": "Web of Science / InCites",
       "corto": "Web of Science",
-      "normalizada": "CNCI"
+      "normalizada": "CNCI",
+      "manual": "wos"
     },
     {
       "id": "Scopus / SciVal",
       "corto": "Scopus",
-      "normalizada": "FWCI"
+      "normalizada": "FWCI",
+      "manual": "scopus"
     },
     {
       "id": "Dimensions",
@@ -75,7 +77,8 @@
     {
       "id": "Dialnet Métricas",
       "corto": "Dialnet Métricas",
-      "normalizada": ""
+      "normalizada": "",
+      "manual": "dialnet"
     },
     {
       "id": "Google Académico (depurado)",
@@ -89,6 +92,110 @@
       "nombre": "Sin citas todavía (aportación reciente)"
     }
   ],
+  "metricas_manuales": {
+    "_descripcion": "Métricas que se consultan a mano en bases de suscripción o sin API abierta. Cada fuente produce su propia frase, con su fecha: las cifras no se suman ni se comparan entre fuentes. «tipo» decide cómo se redacta cada campo: citas, percentil_menor (InCites: un valor menor indica más impacto), percentil_mayor (Scopus: un valor mayor indica más impacto), normalizada (con la clave de indicadores en plantillas/fragmentos.yaml) o fecha.",
+    "_descripcion_formulario": "Escriba las cifras tal como aparecen en cada base. Cada fuente se redacta en su propia frase y con su fecha (si la deja vacía, se usa la fecha de consulta general). Las cifras de fuentes distintas no se suman ni se comparan.",
+    "fuentes": [
+      {
+        "id": "wos",
+        "nombre": "Web of Science / InCites",
+        "corto": "Web of Science e InCites",
+        "ayuda": "Citas de la Colección principal de Web of Science sin autocitas (informe de citas) e indicadores de InCites para el documento.",
+        "campos": [
+          {
+            "id": "wos_citas",
+            "tipo": "citas",
+            "sin_autocitas": true,
+            "etiqueta": "Citas sin autocitas",
+            "ejemplo": "18"
+          },
+          {
+            "id": "wos_pct",
+            "tipo": "percentil_menor",
+            "etiqueta": "Percentil de citación",
+            "ejemplo": "4,8",
+            "ayuda": "Percentile in Subject Area de InCites: 1 equivale al 1 % más citado."
+          },
+          {
+            "id": "wos_cnci",
+            "tipo": "normalizada",
+            "indicador": "cnci",
+            "etiqueta": "CNCI",
+            "ejemplo": "2,31"
+          },
+          {
+            "id": "wos_jnci",
+            "tipo": "normalizada",
+            "indicador": "jnci",
+            "etiqueta": "JNCI",
+            "ejemplo": "1,47"
+          },
+          {
+            "id": "wos_fecha",
+            "tipo": "fecha",
+            "etiqueta": "Fecha de consulta",
+            "ejemplo": "dd/mm/aaaa"
+          }
+        ]
+      },
+      {
+        "id": "scopus",
+        "nombre": "Scopus",
+        "corto": "Scopus",
+        "ayuda": "Citas sin autocitas (Citation overview, «Exclude self citations») y métricas del documento en Scopus.",
+        "campos": [
+          {
+            "id": "scopus_citas",
+            "tipo": "citas",
+            "sin_autocitas": true,
+            "etiqueta": "Citas sin autocitas",
+            "ejemplo": "22"
+          },
+          {
+            "id": "scopus_fwci",
+            "tipo": "normalizada",
+            "indicador": "fwci",
+            "etiqueta": "FWCI",
+            "ejemplo": "2,05"
+          },
+          {
+            "id": "scopus_pct",
+            "tipo": "percentil_mayor",
+            "etiqueta": "Percentil de citación",
+            "ejemplo": "93",
+            "ayuda": "Percentil de citación de Scopus: 99 equivale al 1 % más citado."
+          },
+          {
+            "id": "scopus_fecha",
+            "tipo": "fecha",
+            "etiqueta": "Fecha de consulta",
+            "ejemplo": "dd/mm/aaaa"
+          }
+        ]
+      },
+      {
+        "id": "dialnet",
+        "nombre": "Dialnet Métricas",
+        "corto": "Dialnet Métricas",
+        "ayuda": "Citas recibidas por el documento en Dialnet Métricas.",
+        "campos": [
+          {
+            "id": "dialnet_citas",
+            "tipo": "citas",
+            "sin_autocitas": false,
+            "etiqueta": "Citas",
+            "ejemplo": "9"
+          },
+          {
+            "id": "dialnet_fecha",
+            "tipo": "fecha",
+            "etiqueta": "Fecha de consulta",
+            "ejemplo": "dd/mm/aaaa"
+          }
+        ]
+      }
+    ]
+  },
   "apertura": [
     {
       "id": "final",

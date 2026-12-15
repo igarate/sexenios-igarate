@@ -44,8 +44,9 @@
    * Evalúa las reglas.
    * @param {Object} d Datos del formulario.
    * @param {{resumen: string, indicios: string}} salida Texto compuesto.
-   * @param {Object} ctx reglas, catalogo, clasificar, anioActual, limite,
-   *   historialFuentes ({idAportacion: fuente}) y retractada.
+   * @param {Object} ctx reglas, catalogo, formulario (datos/formulario.json),
+   *   clasificar, anioActual, limite, historialFuentes
+   *   ({idAportacion: fuente}) y retractada.
    * @returns {Array<{id: string, gravedad: string, mensaje: string}>}
    */
   function revisar(d, salida, ctx) {
@@ -100,6 +101,41 @@
       anotar('multiple_sin_justificar');
     }
 
+    // Métricas consultadas a mano: una frase por fuente, cada una con su fecha.
+    const manuales = ((ctx.formulario && ctx.formulario.metricas_manuales) || {}).fuentes || [];
+    const conDatos = manuales.filter(function (fuente) {
+      return fuente.campos.some(function (c) {
+        return c.tipo !== 'fecha' && String(d[c.id] || '').trim();
+      });
+    });
+    conDatos.forEach(function (fuente) {
+      const campoFecha = fuente.campos.find(function (c) {
+        return c.tipo === 'fecha';
+      });
+      if (!String((campoFecha && d[campoFecha.id]) || d.fecha || '').trim()) {
+        anotar('falta_fecha_manual', { fuente: fuente.nombre });
+      }
+    });
+    const unica = ((ctx.formulario && ctx.formulario.fuentes_citacion) || []).find(function (f) {
+      return f.id === d.fuente;
+    });
+    const duplicada = unica && unica.manual && conDatos.some(function (fuente) {
+      return fuente.id === unica.manual;
+    });
+    if (duplicada) {
+      anotar('fuente_duplicada', { fuente: d.fuente });
+    }
+    const nombres = conDatos.map(function (fuente) {
+      return fuente.nombre;
+    });
+    if (d.fuente && d.fuente !== 'ninguna' && !duplicada) {
+      nombres.unshift(d.fuente);
+    }
+    if (nombres.length > 1) {
+      const ultimo = nombres.pop();
+      anotar('varias_fuentes', { fuentes: nombres.join(', ') + ' y ' + ultimo });
+    }
+
     // Fuente de citación.
     if (d.fuente && d.fuente !== 'ninguna') {
       const elegida = OTRAS_BASES.find(function (b) {
@@ -112,7 +148,7 @@
       });
       if (otras.length) {
         anotar('mezcla_fuentes', { otras: otras.join(', '), fuente: d.fuente });
-      } else {
+      } else if (!conDatos.length) {
         anotar('una_fuente');
       }
       const sigla = (String(d.norm || '').match(/\b(CNCI|FWCI|FCR|RCR)\b/) || [])[1];
@@ -151,7 +187,7 @@
       if (/google/i.test(d.fuente)) {
         anotar('google_sin_depurar');
       }
-    } else if (!d.fuente) {
+    } else if (!d.fuente && !conDatos.length) {
       anotar('sin_fuente');
     }
 
@@ -192,9 +228,14 @@
     // Antigüedad de la aportación.
     const anio = parseInt(d.anio, 10);
     const edad = (ctx.anioActual || new Date().getFullYear()) - anio;
-    if (anio && edad <= 2 && (d.norm || d.pct)) {
+    const normalizadaManual = conDatos.some(function (fuente) {
+      return fuente.campos.some(function (c) {
+        return /^(normalizada|percentil_)/.test(c.tipo) && String(d[c.id] || '').trim();
+      });
+    });
+    if (anio && edad <= 2 && (d.norm || d.pct || normalizadaManual)) {
       anotar('reciente_normalizada', { anio: anio });
-    } else if (anio && edad <= 2 && !d.citas && !d.uso) {
+    } else if (anio && edad <= 2 && !d.citas && !d.uso && !conDatos.length) {
       anotar('reciente_sin_uso', { anio: anio });
     }
 

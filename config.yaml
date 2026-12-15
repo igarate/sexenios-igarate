@@ -4,7 +4,7 @@
 sitio:
   titulo: "Bibliometría narrativa para sexenios"
   aviso: "Prototipo en pruebas. No es un servicio de la Biblioteca Universitaria de la ULPGC ni una fuente oficial."
-  version: "0.1.0"
+  version: "0.2.0"
   # Aviso sobre los datos, al pie de la página.
   aviso_datos: "Los datos se consultan al momento en Crossref, OpenAlex y OpenCitations. El borrador se guarda solo en este navegador."
   # false añade <meta name="robots" content="noindex"> a todas las páginas.

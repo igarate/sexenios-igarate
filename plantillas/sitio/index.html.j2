@@ -123,6 +123,20 @@
     </fieldset>
 
     <fieldset>
+      <legend>2 · Impacto científico: métricas consultadas a mano</legend>
+      <p class="ayuda">{{ formulario.metricas_manuales._descripcion_formulario }}</p>
+      {% for fuente in formulario.metricas_manuales.fuentes %}
+      <div class="fuente-manual">
+        <p class="etiqueta">{{ fuente.nombre }}</p>
+        <p class="ayuda">{{ fuente.ayuda }}</p>
+        <div class="rejilla-manual">
+          {% for c in fuente.campos %}{{ campo_texto(c.id, c.etiqueta, c.get("ayuda", ""), ejemplo=c.get("ejemplo", "")) }}{% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset>
       <legend>3 · Impacto social</legend>
       {{ campo_texto("social", "Menciones y usos no académicos", "Políticas públicas, patentes, prensa, transferencia.", opcional=true, filas=3) }}
     </fieldset>

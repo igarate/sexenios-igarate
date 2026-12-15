@@ -194,6 +194,78 @@
     return frase(formatear(I.citacion, { fuente: nombre, consulta: consulta, piezas: unir(piezas) }));
   }
 
+  /** ¿Es un valor numérico («2,31», «93», «1.480»)? */
+  function esNumero(valor) {
+    return /^[\d.,]+$/.test(String(valor || '').trim());
+  }
+
+  /** Fuentes de métricas consultadas a mano que tienen algún dato. */
+  function fuentesManuales(d, formulario) {
+    const config = (formulario && formulario.metricas_manuales) || {};
+    return (config.fuentes || []).filter(function (fuente) {
+      return fuente.campos.some(function (c) {
+        return c.tipo !== 'fecha' && String(d[c.id] || '').trim();
+      });
+    });
+  }
+
+  /** Fecha de consulta de una fuente manual: la suya o, si falta, la general. */
+  function fechaManual(d, fuente) {
+    const campo = fuente.campos.find(function (c) {
+      return c.tipo === 'fecha';
+    });
+    return String((campo && d[campo.id]) || d.fecha || '').trim();
+  }
+
+  /**
+   * Frase de una fuente consultada a mano (Web of Science/InCites,
+   * Scopus, Dialnet): citas, percentil e indicadores normalizados de esa
+   * sola fuente, con su fecha. Nunca se suman cifras de fuentes distintas.
+   */
+  function fraseManual(d, I, fuente) {
+    const M = I.manuales;
+    const fecha = fechaManual(d, fuente);
+    const consulta = fecha ? formatear(I.consulta, { fecha: fecha }) : '';
+    const piezas = [];
+    const normalizadas = [];
+    fuente.campos.forEach(function (c) {
+      const valor = String(d[c.id] || '').trim();
+      if (!valor || c.tipo === 'fecha') {
+        return;
+      }
+      if (c.tipo === 'citas') {
+        const plantilla = numero(valor) === 1 ? I.citas_singular : I.citas_plural;
+        piezas.push(formatear(plantilla, { n: valor }) + (c.sin_autocitas ? I.sin_autocitas : ''));
+      } else if (c.tipo === 'percentil_menor' || c.tipo === 'percentil_mayor') {
+        const texto = esNumero(valor) ? formatear(M[c.tipo], { valor: valor }) : inicialMinuscula(valor);
+        piezas.push(formatear(I.percentil, { texto: texto }));
+      } else if (c.tipo === 'normalizada') {
+        normalizadas.push(esNumero(valor) ?
+          formatear(I.normalizada_numero, { indicador: M.indicadores[c.indicador], valor: valor }) :
+          valor);
+      }
+    });
+    if (normalizadas.length) {
+      const texto = normalizadas.reduce(function (primero, segundo) {
+        return formatear(M.normalizada_y, { primero: primero, segundo: segundo });
+      });
+      piezas.push(formatear(I.normalizada, { texto: texto }));
+    }
+    return frase(formatear(I.citacion, { fuente: fuente.corto, consulta: consulta, piezas: unir(piezas) }));
+  }
+
+  /**
+   * Frases de las fuentes manuales. La frase n.º k del bloque usa la
+   * variante siguiente a la de la frase anterior, para que «Según…» no se
+   * repita al encadenar fuentes en la misma aportación.
+   */
+  function frasesManuales(d, originales, formulario, inicio) {
+    return fuentesManuales(d, formulario).map(function (fuente, k) {
+      const I = resolver(originales, variante(d) + inicio + k).indicios;
+      return fraseManual(d, I, fuente);
+    });
+  }
+
   function bloqueAbierta(d, F) {
     const I = F.indicios;
     const repositorio = d.repo ?
@@ -222,13 +294,17 @@
       conPrefijo(I.prioridad, d.prioridad, O.prioridad),
       frase(d.lenguaj)
     ].filter(Boolean).join(' ');
+    // Con métricas manuales, «sin citas todavía» ya no es cierto: se omite.
+    const hayManuales = fuentesManuales(d, formulario).length > 0;
+    const citacion = d.fuente === 'ninguna' && hayManuales ? '' : fraseCitacion(d, F, formulario);
     const cientifico = [
-      fraseCitacion(d, F, formulario),
+      citacion
+    ].concat(frasesManuales(d, originales, formulario, citacion ? 1 : 0), [
       frase(d.contexto),
       conPrefijo(I.uso, d.uso, O.uso),
       conPrefijo(I.medio, d.medio, O.medio),
       frase(d.otros)
-    ].filter(Boolean).join(' ');
+    ]).filter(Boolean).join(' ');
     const social = frase(d.social);
     const abierta = bloqueAbierta(d, F);
     const rotular = function (clave, cuerpo) {
@@ -290,6 +366,8 @@
     conPrefijo: conPrefijo,
     unir: unir,
     numero: numero,
+    fuentesManuales: fuentesManuales,
+    fechaManual: fechaManual,
     normalizar: normalizar
   };
 }));

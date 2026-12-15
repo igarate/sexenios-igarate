@@ -18,7 +18,12 @@
   const CAMPOS = ['aportacion', 'titulo', 'pid', 'anio', 'lengua', 'campo', 'tipo', 'avance', 'origen',
     'autoria', 'posicion', 'autjust', 'ia', 'original', 'metodo', 'prioridad', 'lenguaj',
     'fuente', 'fecha', 'citas', 'norm', 'pct', 'contexto', 'uso', 'medio', 'otros',
-    'social', 'apertura', 'licencia', 'repo', 'datos'];
+    'social', 'apertura', 'licencia', 'repo', 'datos'].concat(
+    (FORM.metricas_manuales ? FORM.metricas_manuales.fuentes : []).reduce(function (ids, fuente) {
+      return ids.concat(fuente.campos.map(function (c) {
+        return c.id;
+      }));
+    }, []));
 
   const $ = function (sel) {
     return document.querySelector(sel);
@@ -110,6 +115,7 @@
     const hallazgos = SxRevision.revisar(d, salida, {
       reglas: DATOS.reglas,
       catalogo: CAT,
+      formulario: FORM,
       clasificar: function (x) {
         return SxComposicion.clasificar(x, CAT);
       },
@@ -275,9 +281,11 @@
       }).join('') + '</div><div class="barras-eje">' + ind.porAnio.map(function (x) {
         return '<span>' + String(x.year).slice(2) + '</span>';
       }).join('') + '</div>' : '') +
-      '<p class="nota">Scopus y Web of Science: consulte la aportación con los enlaces y escriba la cifra a mano, con su fecha. ' +
+      '<p class="nota">Web of Science/InCites, Scopus y Dialnet: consulte la aportación con los enlaces y escriba las cifras en «Métricas consultadas a mano», con su fecha. ' +
       '<a href="https://www.scopus.com/results/results.uri?s=' + encodeURIComponent('DOI(' + f.doi + ')') + '" target="_blank" rel="noopener">Scopus</a> · ' +
-      '<a href="https://www.webofscience.com/wos/woscc/basic-search" target="_blank" rel="noopener">Web of Science</a></p>' +
+      '<a href="https://www.webofscience.com/wos/woscc/basic-search" target="_blank" rel="noopener">Web of Science</a> · ' +
+      '<a href="https://incites.clarivate.com/" target="_blank" rel="noopener">InCites</a> · ' +
+      '<a href="https://dialnet.unirioja.es/metricas/" target="_blank" rel="noopener">Dialnet Métricas</a></p>' +
       '<button type="button" class="boton secundario" data-aplicar="ind">Aplicar OpenAlex como fuente única</button>' :
       '<p class="nota">OpenAlex no tiene este DOI.</p>') + '</section>');
 

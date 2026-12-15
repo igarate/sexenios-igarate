@@ -92,13 +92,31 @@ Las categorías y sus traducciones están en `datos/formulario.json` (`altmetric
 
 **Condiciones de uso de las insignias.** Altmetric declara sus insignias gratuitas para repositorios académicos y para investigadoras e investigadores individuales, y pide contactar en otros usos. Elsevier ofrece el widget de PlumX gratis, previa solicitud y aprobación, a revistas de acceso abierto no comerciales y a repositorios. Antes de difundir el prototipo más allá de las pruebas internas, conviene confirmar el uso con ambos proveedores. Si no lo autorizan, ponga `false` en `config.yaml`: el texto pegado sigue funcionando.
 
+## Métricas consultadas a mano (desde la versión 0.2.0)
+
+El formulario tiene un apartado, «Impacto científico: métricas consultadas a mano», para las cifras que no pueden importarse porque proceden de bases de suscripción o sin API abierta:
+
+| Fuente | Campos |
+|---|---|
+| Web of Science / InCites | Citas sin autocitas, percentil de citación (*Percentile in Subject Area*), CNCI, JNCI y fecha de consulta |
+| Scopus | Citas sin autocitas, FWCI, percentil de citación y fecha de consulta |
+| Dialnet Métricas | Citas y fecha de consulta |
+
+Cada fuente se redacta en **su propia frase y con su fecha**, sin sumar ni comparar cifras de fuentes distintas. Si una fuente no tiene fecha propia, se usa la fecha de consulta general. Las frases usan las mismas variantes que el resto del texto según el n.º de aportación; además, cuando se encadenan varias fuentes en una misma aportación, cada frase toma la variante siguiente para que «Según…» no se repita.
+
+**El percentil no se lee igual en las dos bases.** En InCites un valor menor indica más impacto (1 equivale al 1 % más citado de su categoría, año y tipo documental), y el texto lo redacta así: «se sitúa en el grupo del 4,8 % de trabajos más citados…». En Scopus un valor mayor indica más impacto (99 equivale al 1 % más citado): «se sitúa en el percentil 93…».
+
+La revisión avisa si falta la fecha de una fuente, si la misma base figura como fuente única y en este apartado, y recuerda que las cifras de fuentes distintas no se suman.
+
+Los campos se definen en `datos/formulario.json` (`metricas_manuales`) y las redacciones, en `plantillas/fragmentos.yaml` (`indicios.manuales`, junto con `citacion`, `citas_*`, `percentil` y `normalizada`).
+
 ## Caché del navegador
 
 Cada CSS y JS se enlaza con una huella de su contenido (`js/app.js?v=…`), calculada al generar el sitio. Cuando cambia un archivo, cambia su dirección y el navegador descarga la versión nueva en lugar de usar la copia guardada.
 
 ## Limitaciones conocidas
 
-- Las citas de **Scopus y Web of Science** y los indicadores de las revistas (JIF, SJR) no pueden importarse: la ficha ofrece enlaces y la cifra se escribe a mano, con su fecha de consulta.
+- Las citas e indicadores de **Web of Science/InCites, Scopus y Dialnet** y los indicadores de las revistas (JIF, SJR) no pueden importarse: la ficha ofrece enlaces y las cifras se escriben a mano, con su fecha de consulta.
 - OpenAlex limita el uso gratuito sin clave por dirección IP. Cada persona consulta desde su navegador, de modo que el uso normal queda muy por debajo. **No ponga claves de API en este repositorio**: el sitio es público y quedarían a la vista.
 - La minúscula inicial tras prefijos («Prioridad temática: …») respeta siglas y palabras con mayúsculas internas, pero no puede reconocer todos los nombres propios.
 - Las disciplinas de quienes citan son los campos de OpenAlex, traducidos al español.
