@@ -28,7 +28,7 @@ Navegador de la persona usuaria ◄───────────────
 
 | Carpeta o archivo | Contenido | ¿Se edita? |
 |---|---|---|
-| `config.yaml` | Título, aviso, límite de caracteres, repositorio institucional, enlace de comentarios | Sí |
+| `config.yaml` | Título, aviso, límite de caracteres, repositorio institucional, insignias, licencias del pie | Sí |
 | `datos/campos_cneai.json` | Campos y subcampos CNEAI, tipologías preferentes y extraordinarias | Con cada convocatoria |
 | `datos/formulario.json` | Opciones de los desplegables, roles CRediT, ODS, traducciones | Rara vez |
 | `datos/casos_ejemplo.json` | Cuatro ejemplos con datos simulados | Opcional |
@@ -72,13 +72,11 @@ La página lleva `noindex` para que no aparezca en buscadores mientras sea un pr
 
 **Actualizar a una nueva convocatoria.** Revise `datos/campos_cneai.json` y `convocatoria.anio` en `config.yaml`.
 
-**Recoger comentarios.** Ponga la URL de un formulario breve en `sitio.formulario_comentarios` y aparecerá un enlace al pie de la página.
-
 ## Paso a un servidor institucional
 
 El sitio generado es autocontenido y usa rutas relativas. Para servirlo desde la ULPGC:
 
-1. Cambie en `config.yaml` lo que proceda (aviso, contacto, `indexable`).
+1. Cambie en `config.yaml` lo que proceda (aviso, `indexable`, enlaces de las licencias).
 2. En `.github/workflows/publicar.yml`, sustituya solo el trabajo `desplegar` por una copia de `sitio/` al servidor (SFTP o rsync, con las credenciales en *Secrets*). El trabajo `construir` no cambia.
 
 ## Atención en línea (Altmetric y PlumX)
@@ -114,4 +112,7 @@ Cada CSS y JS se enlaza con una huella de su contenido (`js/app.js?v=…`), calc
 
 ## Licencia
 
-Pendiente de decidir. Propuesta: MIT para el código y CC BY 4.0 para los textos y datos. Las partes adaptadas de la obra de Delgado-Vázquez mantienen su licencia CC BY 4.0 y su atribución.
+- **Código** (`src/`, `estatico/`, `plantillas/sitio/`, `tests/`, configuración y flujos de trabajo): licencia MIT. Véase [`LICENSE`](LICENSE).
+- **Textos y datos** (`plantillas/fragmentos.yaml`, `reglas/revision.yaml`, `datos/` y documentación): licencia CC BY 4.0. Véase [`LICENSE-CC-BY-4.0.md`](LICENSE-CC-BY-4.0.md), que incluye la atribución del material adaptado de la obra de Delgado-Vázquez.
+
+El pie de la página enlaza con ambas licencias.

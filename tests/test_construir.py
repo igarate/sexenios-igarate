@@ -71,3 +71,22 @@ def test_la_huella_cambia_con_el_contenido(tmp_path):
     antes = huella(archivo)
     archivo.write_text("dos", encoding="utf-8")
     assert huella(archivo) != antes
+
+
+def test_el_pie_muestra_el_aviso_de_datos_y_las_licencias(tmp_path):
+    html = construir(tmp_path / "sitio").read_text(encoding="utf-8")
+    pie = re.search(r'<footer class="pie">(.*?)</footer>', html, re.S).group(1)
+    assert "Los datos se consultan al momento en Crossref, OpenAlex y OpenCitations." in pie
+    assert "El borrador se guarda solo en este navegador." in pie
+    assert "MIT" in pie and "CC BY 4.0" in pie
+    for retirado in ("Inspirado en", "Generado el"):
+        assert retirado not in pie
+
+
+def test_los_archivos_de_licencia_existen():
+    from sexenios.catalogos import RAIZ
+
+    assert "MIT License" in (RAIZ / "LICENSE").read_text(encoding="utf-8")
+    cc = (RAIZ / "LICENSE-CC-BY-4.0.md").read_text(encoding="utf-8")
+    assert "creativecommons.org/licenses/by/4.0" in cc
+    assert "Delgado-Vázquez" in cc, "Falta la atribución del material adaptado"

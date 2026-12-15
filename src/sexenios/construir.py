@@ -15,7 +15,6 @@ import argparse
 import hashlib
 import json
 import shutil
-from datetime import datetime, timezone
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -81,7 +80,6 @@ def construir(salida: Path, raiz: Path = RAIZ) -> Path:
         formulario=proyecto.formulario,
         datos=datos,
         datos_json=json_para_script(datos),
-        generado=datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M UTC"),
         recurso=versionador(raiz / "estatico"),
     )
     if salida.exists():

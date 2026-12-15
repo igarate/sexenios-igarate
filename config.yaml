@@ -5,11 +5,10 @@ sitio:
   titulo: "Bibliometría narrativa para sexenios"
   aviso: "Prototipo en pruebas. No es un servicio de la Biblioteca Universitaria de la ULPGC ni una fuente oficial."
   version: "0.1.0"
+  # Aviso sobre los datos, al pie de la página.
+  aviso_datos: "Los datos se consultan al momento en Crossref, OpenAlex y OpenCitations. El borrador se guarda solo en este navegador."
   # false añade <meta name="robots" content="noindex"> a todas las páginas.
   indexable: false
-  # URL del formulario breve de comentarios (vacío: no se muestra el enlace).
-  formulario_comentarios: ""
-  contacto: ""
 
 convocatoria:
   anio: 2026
@@ -32,6 +31,12 @@ repositorio_institucional:
   # Texto que identifica el repositorio en los nombres de fuente de OpenAlex.
   patron_nombre: "acceda"
 
-atribucion:
-  texto: "Inspirado en «Bibliometría narrativa para sexenios de investigación», de Ángel M. Delgado-Vázquez (CC BY 4.0)."
-  url: "https://github.com/adelvaz/bibliometria-narrativa"
+licencias:
+  # Se muestran en el pie de la página. La atribución del material
+  # adaptado de otras obras (CC BY 4.0) está en LICENSE-CC-BY-4.0.md.
+  codigo:
+    nombre: "MIT"
+    url: "https://github.com/igarate/sexenios-igarate/blob/main/LICENSE"
+  contenidos:
+    nombre: "CC BY 4.0"
+    url: "https://github.com/igarate/sexenios-igarate/blob/main/LICENSE-CC-BY-4.0.md"

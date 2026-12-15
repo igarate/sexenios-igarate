@@ -23,11 +23,8 @@
   </main>
   <footer class="pie">
     <div class="contenedor">
-      <p>{{ config.atribucion.texto }} <a href="{{ config.atribucion.url }}" target="_blank" rel="noopener">Ver el original</a>.</p>
-      <p>Los datos se consultan al momento en Crossref, OpenAlex y OpenCitations. El borrador se guarda solo en este navegador.</p>
-      {% if config.sitio.formulario_comentarios %}<p><a href="{{ config.sitio.formulario_comentarios }}" target="_blank" rel="noopener">Envíenos sus comentarios sobre el prototipo</a></p>{% endif %}
-      {% if config.sitio.contacto %}<p>Contacto: <a href="mailto:{{ config.sitio.contacto }}">{{ config.sitio.contacto }}</a></p>{% endif %}
-      <p class="nota">Generado el {{ generado }}.</p>
+      <p>{{ config.sitio.aviso_datos }}</p>
+      <p>Código bajo licencia <a href="{{ config.licencias.codigo.url }}" target="_blank" rel="noopener license">{{ config.licencias.codigo.nombre }}</a> · Textos y datos bajo licencia <a href="{{ config.licencias.contenidos.url }}" target="_blank" rel="noopener license">{{ config.licencias.contenidos.nombre }}</a></p>
     </div>
   </footer>
   <script type="application/json" id="sx-datos">{{ datos_json | safe }}</script>
